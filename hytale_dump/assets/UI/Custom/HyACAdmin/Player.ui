@@ -1,0 +1,207 @@
+Group #HyACAdminRoot {
+    @BackButtonStyle = ButtonStyle(
+        Default: ButtonStyleState(Background: #1d2838),
+        Hovered: ButtonStyleState(Background: #2b3a50),
+        Pressed: ButtonStyleState(Background: #172132)
+    );
+    @PagerButtonStyle = TextButtonStyle(
+        Default: TextButtonStyleState(Background: #1d2838, LabelStyle: LabelStyle(FontSize: 13, TextColor: #ffffff, RenderBold: true)),
+        Hovered: TextButtonStyleState(Background: #2b3a50, LabelStyle: LabelStyle(FontSize: 13, TextColor: #ffffff, RenderBold: true)),
+        Pressed: TextButtonStyleState(Background: #172132, LabelStyle: LabelStyle(FontSize: 13, TextColor: #ffffff, RenderBold: true))
+    );
+
+    Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 0);
+    LayoutMode: MiddleCenter;
+
+    Group #HyACAdminPanel {
+        Anchor: (Width: 920, Height: 720);
+        LayoutMode: Top;
+        Background: #0b1018d9;
+        OutlineColor: #3b4a5e99;
+        OutlineSize: 1;
+        Padding: (Left: 22, Right: 22, Top: 20, Bottom: 20);
+
+        Group #Header {
+            Anchor: (Width: 876, Height: 52);
+            LayoutMode: Left;
+
+            Button #BackButton {
+                Anchor: (Width: 104, Height: 38);
+                Background: #1d2838;
+                Style: @BackButtonStyle;
+                OutlineColor: #42536a;
+                OutlineSize: 1;
+                Padding: (Left: 12, Right: 12, Top: 8, Bottom: 8);
+
+                Label {
+                    Text: "Back";
+                    Anchor: (Width: 80, Height: 22);
+                    Style: (FontSize: 15, TextColor: #edf4ff, RenderBold: true);
+                }
+            }
+
+            Label #PlayerTitle {
+                Text: "";
+                Anchor: (Width: 656, Height: 38);
+                Padding: (Left: 16);
+                Style: (FontSize: 26, TextColor: #ffffff, RenderBold: true);
+            }
+
+            Label #OnlineBadge {
+                Text: "";
+                Anchor: (Width: 76, Height: 28);
+                Background: #475569;
+                Padding: (Left: 12, Top: 6);
+                Style: (FontSize: 12, TextColor: #ffffff, RenderBold: true);
+            }
+        }
+
+        Group #PlayerInfoCards {
+            Anchor: (Width: 876, Height: 152);
+            LayoutMode: Left;
+
+            Group #IdentityCard {
+                Anchor: (Width: 432, Height: 152);
+                LayoutMode: Top;
+                Background: #121a25cc;
+                OutlineColor: #293647cc;
+                OutlineSize: 1;
+                Padding: (Left: 14, Right: 14, Top: 10, Bottom: 10);
+
+                Label #IdentityTitle {
+                    Text: "Storage";
+                    Anchor: (Width: 404, Height: 22);
+                    Style: (FontSize: 14, TextColor: #ffffff, RenderBold: true);
+                }
+
+                Label #IdentityName { Text: ""; Anchor: (Width: 404, Height: 19); Style: (FontSize: 12, TextColor: #d7e0ec); }
+                Label #IdentityUuid { Text: ""; Anchor: (Width: 404, Height: 19); Style: (FontSize: 12, TextColor: #a9b8cb); }
+                Label #IdentityFirstJoin { Text: ""; Anchor: (Width: 404, Height: 19); Style: (FontSize: 12, TextColor: #d7e0ec); }
+                Label #IdentityLastJoin { Text: ""; Anchor: (Width: 404, Height: 19); Style: (FontSize: 12, TextColor: #d7e0ec); }
+                Label #IdentityLastUpdated { Text: ""; Anchor: (Width: 404, Height: 19); Style: (FontSize: 12, TextColor: #d7e0ec); }
+                Label #IdentityCounters { Text: ""; Anchor: (Width: 404, Height: 20); Style: (FontSize: 12, TextColor: #ffffff, RenderBold: true); }
+            }
+
+            Group #RuntimeCard {
+                Anchor: (Width: 432, Height: 152);
+                LayoutMode: Top;
+                Background: #121a25cc;
+                OutlineColor: #293647cc;
+                OutlineSize: 1;
+                Padding: (Left: 14, Right: 14, Top: 10, Bottom: 10);
+
+                Label #RuntimeTitle {
+                    Text: "Current infos";
+                    Anchor: (Width: 404, Height: 22);
+                    Style: (FontSize: 14, TextColor: #ffffff, RenderBold: true);
+                }
+
+                Label #RuntimeRegistered { Text: ""; Anchor: (Width: 404, Height: 16); Style: (FontSize: 11, TextColor: #d7e0ec); }
+                Label #RuntimeTotalViolations { Text: ""; Anchor: (Width: 404, Height: 16); Style: (FontSize: 11, TextColor: #d7e0ec); }
+                Label #RuntimePunishableViolations { Text: ""; Anchor: (Width: 404, Height: 16); Style: (FontSize: 11, TextColor: #d7e0ec); }
+                Label #RuntimeBlocked { Text: ""; Anchor: (Width: 404, Height: 16); Style: (FontSize: 11, TextColor: #d7e0ec); }
+                Label #RuntimeDeathScreen { Text: ""; Anchor: (Width: 404, Height: 16); Style: (FontSize: 11, TextColor: #d7e0ec); }
+                Label #RuntimeGameplayReady { Text: ""; Anchor: (Width: 404, Height: 16); Style: (FontSize: 11, TextColor: #d7e0ec); }
+                Label #RuntimeChunksReady { Text: ""; Anchor: (Width: 404, Height: 16); Style: (FontSize: 11, TextColor: #d7e0ec); }
+                Label #RuntimeGameMode { Text: ""; Anchor: (Width: 404, Height: 16); Style: (FontSize: 11, TextColor: #d7e0ec); }
+            }
+        }
+
+        Group #PunishmentHeader {
+            Anchor: (Width: 876, Height: 36);
+            LayoutMode: Left;
+            Padding: (Top: 12);
+
+            Label #PunishmentTitle {
+                Text: "Punishments";
+                Anchor: (Width: 486, Height: 24);
+                Style: (FontSize: 17, TextColor: #ffffff, RenderBold: true);
+            }
+
+            Label #PunishmentPageInfo {
+                Text: "";
+                Anchor: (Width: 188, Height: 24);
+                Style: (FontSize: 12, TextColor: #a9b8cb);
+            }
+
+            TextButton #PunishmentPreviousButton {
+                Text: "Previous";
+                Anchor: (Width: 90, Height: 24);
+                Background: #1d2838;
+                Style: @PagerButtonStyle;
+                Padding: (Left: 8, Right: 8, Top: 4, Bottom: 4);
+            }
+
+            TextButton #PunishmentNextButton {
+                Text: "Next";
+                Anchor: (Width: 80, Height: 24);
+                Background: #1d2838;
+                Style: @PagerButtonStyle;
+                Padding: (Left: 8, Right: 8, Top: 4, Bottom: 4);
+            }
+        }
+
+        Group #Punishments {
+            Anchor: (Width: 876, Height: 210);
+            LayoutMode: Top;
+            Padding: (Left: 14, Right: 14, Top: 12, Bottom: 12);
+            Background: #101722b3;
+            OutlineColor: #25314599;
+            OutlineSize: 1;
+
+            Group #PunishmentRow0 { Anchor: (Width: 848, Height: 36); LayoutMode: Left; Background: #101722b3; OutlineColor: #25314599; OutlineSize: 1; Padding: (Left: 10, Right: 10, Top: 4, Bottom: 4); Label #PunishmentBadge0 { Text: ""; Anchor: (Width: 54, Height: 16); Background: #00000000; Padding: (Left: 6, Top: 2); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Group { Anchor: (Width: 762, Height: 28); LayoutMode: Top; Padding: (Left: 10); Label #Punishment0Line1 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 11, TextColor: #e4edf8); } Label #Punishment0Line2 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 10, TextColor: #a9b8cb); } } }
+            Group #PunishmentRow1 { Anchor: (Width: 848, Height: 36); LayoutMode: Left; Background: #101722b3; OutlineColor: #25314599; OutlineSize: 1; Padding: (Left: 10, Right: 10, Top: 4, Bottom: 4); Label #PunishmentBadge1 { Text: ""; Anchor: (Width: 54, Height: 16); Background: #00000000; Padding: (Left: 6, Top: 2); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Group { Anchor: (Width: 762, Height: 28); LayoutMode: Top; Padding: (Left: 10); Label #Punishment1Line1 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 11, TextColor: #e4edf8); } Label #Punishment1Line2 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 10, TextColor: #a9b8cb); } } }
+            Group #PunishmentRow2 { Anchor: (Width: 848, Height: 36); LayoutMode: Left; Background: #101722b3; OutlineColor: #25314599; OutlineSize: 1; Padding: (Left: 10, Right: 10, Top: 4, Bottom: 4); Label #PunishmentBadge2 { Text: ""; Anchor: (Width: 54, Height: 16); Background: #00000000; Padding: (Left: 6, Top: 2); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Group { Anchor: (Width: 762, Height: 28); LayoutMode: Top; Padding: (Left: 10); Label #Punishment2Line1 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 11, TextColor: #e4edf8); } Label #Punishment2Line2 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 10, TextColor: #a9b8cb); } } }
+            Group #PunishmentRow3 { Anchor: (Width: 848, Height: 36); LayoutMode: Left; Background: #101722b3; OutlineColor: #25314599; OutlineSize: 1; Padding: (Left: 10, Right: 10, Top: 4, Bottom: 4); Label #PunishmentBadge3 { Text: ""; Anchor: (Width: 54, Height: 16); Background: #00000000; Padding: (Left: 6, Top: 2); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Group { Anchor: (Width: 762, Height: 28); LayoutMode: Top; Padding: (Left: 10); Label #Punishment3Line1 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 11, TextColor: #e4edf8); } Label #Punishment3Line2 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 10, TextColor: #a9b8cb); } } }
+            Group #PunishmentRow4 { Anchor: (Width: 848, Height: 36); LayoutMode: Left; Background: #101722b3; OutlineColor: #25314599; OutlineSize: 1; Padding: (Left: 10, Right: 10, Top: 4, Bottom: 4); Label #PunishmentBadge4 { Text: ""; Anchor: (Width: 54, Height: 16); Background: #00000000; Padding: (Left: 6, Top: 2); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Group { Anchor: (Width: 762, Height: 28); LayoutMode: Top; Padding: (Left: 10); Label #Punishment4Line1 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 11, TextColor: #e4edf8); } Label #Punishment4Line2 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 10, TextColor: #a9b8cb); } } }
+        }
+
+        Group #SecurityKickHeader {
+            Anchor: (Width: 876, Height: 36);
+            LayoutMode: Left;
+            Padding: (Top: 12);
+
+            Label #SecurityKickTitle {
+                Text: "Security Kicks";
+                Anchor: (Width: 486, Height: 24);
+                Style: (FontSize: 17, TextColor: #ffffff, RenderBold: true);
+            }
+
+            Label #SecurityKickPageInfo {
+                Text: "";
+                Anchor: (Width: 188, Height: 24);
+                Style: (FontSize: 12, TextColor: #a9b8cb);
+            }
+
+            TextButton #SecurityKickPreviousButton {
+                Text: "Previous";
+                Anchor: (Width: 90, Height: 24);
+                Background: #1d2838;
+                Style: @PagerButtonStyle;
+                Padding: (Left: 8, Right: 8, Top: 4, Bottom: 4);
+            }
+
+            TextButton #SecurityKickNextButton {
+                Text: "Next";
+                Anchor: (Width: 80, Height: 24);
+                Background: #1d2838;
+                Style: @PagerButtonStyle;
+                Padding: (Left: 8, Right: 8, Top: 4, Bottom: 4);
+            }
+        }
+
+        Group #SecurityKicks {
+            Anchor: (Width: 876, Height: 174);
+            LayoutMode: Top;
+            Padding: (Left: 14, Right: 14, Top: 12, Bottom: 12);
+            Background: #101722b3;
+            OutlineColor: #25314599;
+            OutlineSize: 1;
+
+            Group #SecurityKickRow0 { Anchor: (Width: 848, Height: 36); LayoutMode: Left; Background: #101722b3; OutlineColor: #25314599; OutlineSize: 1; Padding: (Left: 10, Right: 10, Top: 4, Bottom: 4); Label #SecurityKickBadge0 { Text: ""; Anchor: (Width: 54, Height: 16); Background: #00000000; Padding: (Left: 6, Top: 2); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Group { Anchor: (Width: 762, Height: 28); LayoutMode: Top; Padding: (Left: 10); Label #SecurityKick0Line1 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 11, TextColor: #e4edf8); } Label #SecurityKick0Line2 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 10, TextColor: #a9b8cb); } } }
+            Group #SecurityKickRow1 { Anchor: (Width: 848, Height: 36); LayoutMode: Left; Background: #101722b3; OutlineColor: #25314599; OutlineSize: 1; Padding: (Left: 10, Right: 10, Top: 4, Bottom: 4); Label #SecurityKickBadge1 { Text: ""; Anchor: (Width: 54, Height: 16); Background: #00000000; Padding: (Left: 6, Top: 2); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Group { Anchor: (Width: 762, Height: 28); LayoutMode: Top; Padding: (Left: 10); Label #SecurityKick1Line1 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 11, TextColor: #e4edf8); } Label #SecurityKick1Line2 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 10, TextColor: #a9b8cb); } } }
+            Group #SecurityKickRow2 { Anchor: (Width: 848, Height: 36); LayoutMode: Left; Background: #101722b3; OutlineColor: #25314599; OutlineSize: 1; Padding: (Left: 10, Right: 10, Top: 4, Bottom: 4); Label #SecurityKickBadge2 { Text: ""; Anchor: (Width: 54, Height: 16); Background: #00000000; Padding: (Left: 6, Top: 2); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Group { Anchor: (Width: 762, Height: 28); LayoutMode: Top; Padding: (Left: 10); Label #SecurityKick2Line1 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 11, TextColor: #e4edf8); } Label #SecurityKick2Line2 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 10, TextColor: #a9b8cb); } } }
+            Group #SecurityKickRow3 { Anchor: (Width: 848, Height: 36); LayoutMode: Left; Background: #101722b3; OutlineColor: #25314599; OutlineSize: 1; Padding: (Left: 10, Right: 10, Top: 4, Bottom: 4); Label #SecurityKickBadge3 { Text: ""; Anchor: (Width: 54, Height: 16); Background: #00000000; Padding: (Left: 6, Top: 2); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Group { Anchor: (Width: 762, Height: 28); LayoutMode: Top; Padding: (Left: 10); Label #SecurityKick3Line1 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 11, TextColor: #e4edf8); } Label #SecurityKick3Line2 { Text: ""; Anchor: (Width: 752, Height: 14); Style: (FontSize: 10, TextColor: #a9b8cb); } } }
+        }
+    }
+}

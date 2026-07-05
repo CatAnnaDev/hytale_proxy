@@ -1,0 +1,11 @@
+$C = "../Common.ui";
+
+Group #PluginImageItemRoot {
+  Anchor: (Height: 26, Bottom: 2);
+  LayoutMode: Top;
+
+  $C.@SmallSecondaryTextButton #PluginImageItemButton {
+    @Anchor = (Horizontal: 0, Height: 26);
+    @Text = "image";
+  }
+}

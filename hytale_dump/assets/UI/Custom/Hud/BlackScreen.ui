@@ -1,0 +1,4 @@
+Group {
+  Background: #000000;
+  Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 0);
+}

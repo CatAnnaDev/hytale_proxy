@@ -1,0 +1,177 @@
+Group #HyACAdminRoot {
+    @ActiveTabButtonStyle = TextButtonStyle(
+        Default: TextButtonStyleState(Background: #2f6fed, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Hovered: TextButtonStyleState(Background: #4f86ff, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Pressed: TextButtonStyleState(Background: #1d4ed8, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true))
+    );
+    @InactiveTabButtonStyle = TextButtonStyle(
+        Default: TextButtonStyleState(Background: #1d2838, LabelStyle: LabelStyle(FontSize: 14, TextColor: #d7e0ec)),
+        Hovered: TextButtonStyleState(Background: #2b3a50, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff)),
+        Pressed: TextButtonStyleState(Background: #172132, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff))
+    );
+    @PrimaryButtonStyle = TextButtonStyle(
+        Default: TextButtonStyleState(Background: #2f6fed, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Hovered: TextButtonStyleState(Background: #4f86ff, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Pressed: TextButtonStyleState(Background: #1d4ed8, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true))
+    );
+    @AdminScrollbarStyle = ScrollbarStyle(
+        Spacing: 12,
+        Size: 10
+    );
+
+    Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 0);
+    LayoutMode: MiddleCenter;
+
+    Group #HyACAdminPanel {
+        Anchor: (Width: 920, Height: 720);
+        LayoutMode: Top;
+        Background: #0b1018d9;
+        OutlineColor: #3b4a5e99;
+        OutlineSize: 1;
+        Padding: (Left: 22, Right: 22, Top: 20, Bottom: 20);
+
+        Group #Header {
+            Anchor: (Width: 876, Height: 70);
+            LayoutMode: Top;
+
+            Label #Title {
+                Text: "HyAC Admin";
+                Anchor: (Width: 876, Height: 36);
+                Style: (FontSize: 28, TextColor: #ffffff, RenderBold: true);
+            }
+
+            Label #Subtitle {
+                Text: "Configuration";
+                Anchor: (Width: 876, Height: 24);
+                Style: (FontSize: 15, TextColor: #92a2b7);
+            }
+        }
+
+        Group #Tabs {
+            Anchor: (Width: 876, Height: 44);
+            LayoutMode: Left;
+            Background: #0f1621cc;
+            OutlineColor: #26324699;
+            OutlineSize: 1;
+            Padding: (Left: 8, Right: 8, Top: 6, Bottom: 6);
+
+            TextButton #PlayerDatabaseTab {
+                Text: "Player Database";
+                Anchor: (Width: 176, Height: 32);
+                Background: #1d2838;
+                Style: @InactiveTabButtonStyle;
+                Padding: (Left: 12, Right: 12, Top: 6, Bottom: 6);
+            }
+
+            TextButton #ConfigurationTab {
+                Text: "Configuration";
+                Anchor: (Width: 158, Height: 32);
+                Background: #2f6fed;
+                Style: @ActiveTabButtonStyle;
+                Padding: (Left: 12, Right: 12, Top: 6, Bottom: 6);
+            }
+
+            TextButton #PunishmentLogsTab {
+                Text: "Punishment Logs";
+                Anchor: (Width: 176, Height: 32);
+                Background: #1d2838;
+                Style: @InactiveTabButtonStyle;
+                Padding: (Left: 12, Right: 12, Top: 6, Bottom: 6);
+            }
+        }
+
+        Group #ContentScroller {
+            Anchor: (Width: 876, Height: 546);
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: @AdminScrollbarStyle;
+
+        Group #ChecksSection {
+            Anchor: (Width: 876, Height: 505);
+            LayoutMode: Top;
+            Background: #101722b3;
+            OutlineColor: #25314599;
+            OutlineSize: 1;
+            Padding: (Left: 18, Right: 18, Top: 18, Bottom: 18);
+
+            Group #ChecksActions {
+                Anchor: (Width: 840, Height: 38);
+                LayoutMode: Left;
+
+                Label #ChecksTitle {
+                    Text: "Checks";
+                    Anchor: (Width: 702, Height: 32);
+                    Style: (FontSize: 20, TextColor: #ffffff, RenderBold: true);
+                }
+
+                TextButton #EditButton {
+                    Text: "Edit";
+                    Anchor: (Width: 104, Height: 30);
+                    Background: #2f6fed;
+                    Style: @PrimaryButtonStyle;
+                    Padding: (Left: 12, Right: 12, Top: 6, Bottom: 6);
+                }
+            }
+
+            Label #CheckCount {
+                Text: "Check and general settings (more options in config file)";
+                Anchor: (Width: 840, Height: 28);
+                Style: (FontSize: 14, TextColor: #a9b8cb);
+            }
+
+            Group #CheckHeader {
+                Anchor: (Width: 840, Height: 24);
+                LayoutMode: Left;
+                Background: #0b1018cc;
+                Padding: (Left: 8, Top: 5);
+
+                Label { Text: "Check"; Anchor: (Width: 150, Height: 16); Style: (FontSize: 11, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "State"; Anchor: (Width: 76, Height: 16); Style: (FontSize: 11, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Preset"; Anchor: (Width: 124, Height: 16); Style: (FontSize: 11, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Mitigation"; Anchor: (Width: 116, Height: 16); Style: (FontSize: 11, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Punishable"; Anchor: (Width: 116, Height: 16); Style: (FontSize: 11, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Kick"; Anchor: (Width: 90, Height: 16); Style: (FontSize: 11, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Ban"; Anchor: (Width: 90, Height: 16); Style: (FontSize: 11, TextColor: #ffffff, RenderBold: true); }
+            }
+
+            Group #CheckRow0 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName0 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled0 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset0 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation0 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable0 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick0 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan0 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow1 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName1 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled1 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset1 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation1 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable1 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick1 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan1 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow2 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName2 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled2 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset2 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation2 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable2 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick2 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan2 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow3 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName3 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled3 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset3 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation3 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable3 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick3 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan3 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow4 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName4 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled4 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset4 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation4 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable4 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick4 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan4 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow5 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName5 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled5 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset5 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation5 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable5 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick5 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan5 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow6 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName6 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled6 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset6 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation6 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable6 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick6 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan6 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow7 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName7 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled7 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset7 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation7 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable7 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick7 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan7 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow8 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName8 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled8 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset8 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation8 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable8 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick8 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan8 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow9 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName9 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled9 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset9 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation9 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable9 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick9 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan9 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow10 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName10 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled10 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset10 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation10 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable10 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick10 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan10 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow11 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName11 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled11 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset11 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation11 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable11 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick11 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan11 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow12 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName12 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled12 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset12 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation12 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable12 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick12 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan12 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow13 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName13 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled13 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset13 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation13 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable13 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick13 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan13 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow14 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName14 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled14 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset14 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation14 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable14 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick14 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan14 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow15 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName15 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled15 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset15 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation15 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable15 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick15 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan15 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow16 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName16 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled16 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset16 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation16 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable16 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick16 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan16 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+            Group #CheckRow17 { Anchor: (Width: 840, Height: 21); LayoutMode: Left; Padding: (Left: 8, Top: 3); Label #CheckName17 { Text: ""; Anchor: (Width: 150, Height: 15); Style: (FontSize: 10, TextColor: #e4edf8); } Label #CheckEnabled17 { Text: ""; Anchor: (Width: 66, Height: 15); Background: #00000000; Padding: (Left: 5, Top: 1); Style: (FontSize: 9, TextColor: #ffffff, RenderBold: true); } Label #CheckPreset17 { Text: ""; Anchor: (Width: 124, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckMitigation17 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckPunishable17 { Text: ""; Anchor: (Width: 116, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckKick17 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } Label #CheckBan17 { Text: ""; Anchor: (Width: 90, Height: 15); Style: (FontSize: 10, TextColor: #a9b8cb); } }
+        }
+
+        Group #GeneralSection {
+            Anchor: (Width: 876, Height: 245);
+            LayoutMode: Top;
+            Background: #101722b3;
+            OutlineColor: #25314599;
+            OutlineSize: 1;
+            Padding: (Left: 18, Right: 18, Top: 14, Bottom: 14);
+
+            Label #GeneralTitle {
+                Text: "General";
+                Anchor: (Width: 840, Height: 32);
+                Style: (FontSize: 20, TextColor: #ffffff, RenderBold: true);
+            }
+
+            Group #GeneralRows {
+                Anchor: (Width: 840, Height: 176);
+                LayoutMode: Top;
+            }
+        }
+        }
+    }
+}

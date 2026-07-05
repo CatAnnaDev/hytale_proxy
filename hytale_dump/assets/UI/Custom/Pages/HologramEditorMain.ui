@@ -1,0 +1,328 @@
+$C = "../Common.ui";
+
+Group #MainPanelRoot {
+  Anchor: (Full: 0);
+  LayoutMode: Top;
+  Background: (TexturePath: "../Common/ContainerFullPatch.png", Border: 16);
+  Padding: (Full: 14);
+
+  Label #MainHeader {
+    Anchor: (Height: 22, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, RenderUppercase: true, TextColor: #d2deff, HorizontalAlignment: Center);
+    Text: "HOLOGRAM EDITOR";
+  }
+
+  Group #NameRow {
+    LayoutMode: Left;
+    Anchor: (Height: 22, Bottom: 6);
+
+    Label {
+      Anchor: (Width: 70);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, TextColor: #96a9be);
+      Text: "Editing:";
+    }
+
+    Label #HologramName {
+      FlexWeight: 1;
+      Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #ffaa00);
+      Text: "";
+    }
+  }
+
+  $C.@ContentSeparator { @Anchor = (Bottom: 6); }
+
+  Label #SelectHeader {
+    Anchor: (Height: 14, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #7be37c);
+    Text: "Switch Hologram:";
+  }
+
+  Group #HologramSelectWrap {
+    Anchor: (Height: 36, Bottom: 8);
+    LayoutMode: Top;
+
+    $C.@DropdownBox #HologramSelect {
+      Anchor: (Horizontal: 0, Height: 36);
+      NoItemsText: "No holograms";
+      Style: (
+        ...$C.@DefaultDropdownBoxStyle,
+        SearchInputStyle: DropdownBoxSearchInputStyle(
+          Anchor: (Height: 20),
+          Padding: (Left: 28, Right: 24),
+          PlaceholderText: "Search holograms...",
+          PlaceholderStyle: (TextColor: #3d5a85, RenderUppercase: true, FontSize: 12),
+          Icon: (Texture: "Common/SearchIcon.png", Width: 16, Height: 16, Offset: 9),
+          ClearButtonStyle: $C.@ClearButtonStyle
+        )
+      );
+      ShowSearchInput: true;
+    }
+  }
+
+  Label #PositionHeader {
+    Anchor: (Height: 14, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #7be37c);
+    Text: "Position:";
+  }
+
+  Group #PositionControls {
+    LayoutMode: Left;
+    Anchor: (Height: 32, Bottom: 6);
+
+    Group #XAxisGroup {
+      FlexWeight: 1;
+      LayoutMode: Left;
+      Anchor: (Right: 6);
+
+      Label {
+        Anchor: (Width: 18, Height: 28);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 13, RenderBold: true, TextColor: #ff6666, HorizontalAlignment: Center, VerticalAlignment: Center);
+        Text: "X:";
+      }
+      $C.@SmallSecondaryTextButton #XDownButton {
+        @Anchor = (Width: 28, Height: 28);
+        @Text = "-";
+      }
+      Group #XInputWrap {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Anchor: (Horizontal: 2);
+        $C.@TextField #XInput {
+          @Anchor = (Horizontal: 0, Height: 28);
+        }
+      }
+      $C.@SmallSecondaryTextButton #XUpButton {
+        @Anchor = (Width: 28, Height: 28);
+        @Text = "+";
+      }
+    }
+
+    Group #YAxisGroup {
+      FlexWeight: 1;
+      LayoutMode: Left;
+      Anchor: (Right: 6);
+
+      Label {
+        Anchor: (Width: 18, Height: 28);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 13, RenderBold: true, TextColor: #66ff66, HorizontalAlignment: Center, VerticalAlignment: Center);
+        Text: "Y:";
+      }
+      $C.@SmallSecondaryTextButton #YDownButton {
+        @Anchor = (Width: 28, Height: 28);
+        @Text = "-";
+      }
+      Group #YInputWrap {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Anchor: (Horizontal: 2);
+        $C.@TextField #YInput {
+          @Anchor = (Horizontal: 0, Height: 28);
+        }
+      }
+      $C.@SmallSecondaryTextButton #YUpButton {
+        @Anchor = (Width: 28, Height: 28);
+        @Text = "+";
+      }
+    }
+
+    Group #ZAxisGroup {
+      FlexWeight: 1;
+      LayoutMode: Left;
+
+      Label {
+        Anchor: (Width: 18, Height: 28);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 13, RenderBold: true, TextColor: #6699ff, HorizontalAlignment: Center, VerticalAlignment: Center);
+        Text: "Z:";
+      }
+      $C.@SmallSecondaryTextButton #ZDownButton {
+        @Anchor = (Width: 28, Height: 28);
+        @Text = "-";
+      }
+      Group #ZInputWrap {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Anchor: (Horizontal: 2);
+        $C.@TextField #ZInput {
+          @Anchor = (Horizontal: 0, Height: 28);
+        }
+      }
+      $C.@SmallSecondaryTextButton #ZUpButton {
+        @Anchor = (Width: 28, Height: 28);
+        @Text = "+";
+      }
+    }
+  }
+
+  Group #SetPositionRow {
+    LayoutMode: Top;
+    Anchor: (Height: 32, Bottom: 8);
+
+    $C.@TertiaryTextButton #SetPositionButton {
+      @Anchor = (Horizontal: 0, Height: 32);
+      @Text = "SET POSITION";
+    }
+  }
+
+  $C.@ContentSeparator { @Anchor = (Bottom: 6); }
+
+  Label #LinesHeader {
+    Anchor: (Height: 14, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #ffaa00);
+    Text: "Lines:";
+  }
+
+  Group #LinesContainer {
+    Background: (Color: #0a0f17);
+    FlexWeight: 1;
+    Anchor: (Bottom: 6);
+    Padding: (Full: 4);
+
+    Group #LinesList {
+      FlexWeight: 1;
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    }
+  }
+
+  Label #EditModeLabel {
+    Anchor: (Height: 14, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, TextColor: #44aaff);
+    Text: "";
+    Visible: false;
+  }
+
+  Group #AddRow {
+    LayoutMode: Left;
+    Anchor: (Height: 36, Bottom: 6);
+
+    $C.@TextField #NewLineInput {
+      @Anchor = (Height: 36);
+      FlexWeight: 1;
+    }
+
+    Group #AddBtnWrap {
+      Anchor: (Width: 80, Height: 36, Left: 6);
+      LayoutMode: Top;
+      $C.@TertiaryTextButton #AddLineButton {
+        @Anchor = (Horizontal: 0, Height: 36);
+        @Text = "ADD";
+      }
+    }
+
+    Group #BlankBtnWrap {
+      Anchor: (Width: 110, Height: 36, Left: 6);
+      LayoutMode: Top;
+      $C.@SmallSecondaryTextButton #AddBlankLineButton {
+        @Anchor = (Horizontal: 0, Height: 36);
+        @Text = "+ BLANK";
+      }
+    }
+
+    Group #UpdateBtnWrap {
+      Anchor: (Width: 92, Height: 36, Left: 6);
+      LayoutMode: Top;
+      Visible: false;
+      $C.@SecondaryTextButton #UpdateLineButton {
+        @Anchor = (Horizontal: 0, Height: 36);
+        @Text = "UPDATE";
+      }
+    }
+
+    Group #CancelBtnWrap {
+      Anchor: (Width: 92, Height: 36, Left: 6);
+      LayoutMode: Top;
+      Visible: false;
+      $C.@CancelTextButton #CancelEditButton {
+        @Anchor = (Horizontal: 0, Height: 36);
+        @Text = "CANCEL";
+      }
+    }
+  }
+
+  Group #DirectionSection {
+    LayoutMode: Top;
+    Anchor: (Height: 144);
+    Visible: false;
+
+    Label {
+      Anchor: (Height: 14, Bottom: 4);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #96a9be);
+      Text: "Image Facing:";
+    }
+
+    Group #DirectionRow1 {
+      LayoutMode: CenterMiddle;
+      Anchor: (Height: 36, Bottom: 4);
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Width: 180, Height: 36);
+        Button #DirNW {
+          Anchor: (Width: 56, Height: 36, Right: 6);
+          Background: (Color: #333333);
+          Label { Text: "NW"; Style: (RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, FontSize: 12); }
+        }
+        Button #DirN {
+          Anchor: (Width: 56, Height: 36, Right: 6);
+          Background: (Color: #333333);
+          Label { Text: "N"; Style: (RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, FontSize: 12); }
+        }
+        Button #DirNE {
+          Anchor: (Width: 56, Height: 36);
+          Background: (Color: #333333);
+          Label { Text: "NE"; Style: (RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, FontSize: 12); }
+        }
+      }
+    }
+
+    Group #DirectionRow2 {
+      LayoutMode: CenterMiddle;
+      Anchor: (Height: 36, Bottom: 4);
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Width: 180, Height: 36);
+        Button #DirW {
+          Anchor: (Width: 56, Height: 36, Right: 6);
+          Background: (Color: #333333);
+          Label { Text: "W"; Style: (RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, FontSize: 12); }
+        }
+        Label #CurrentDirection {
+          Anchor: (Width: 56, Height: 36, Right: 6);
+          Style: (RenderBold: true, TextColor: #ffaa00, HorizontalAlignment: Center, FontSize: 12);
+          Text: "N";
+        }
+        Button #DirE {
+          Anchor: (Width: 56, Height: 36);
+          Background: (Color: #333333);
+          Label { Text: "E"; Style: (RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, FontSize: 12); }
+        }
+      }
+    }
+
+    Group #DirectionRow3 {
+      LayoutMode: CenterMiddle;
+      Anchor: (Height: 36);
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Width: 180, Height: 36);
+        Button #DirSW {
+          Anchor: (Width: 56, Height: 36, Right: 6);
+          Background: (Color: #333333);
+          Label { Text: "SW"; Style: (RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, FontSize: 12); }
+        }
+        Button #DirS {
+          Anchor: (Width: 56, Height: 36, Right: 6);
+          Background: (Color: #333333);
+          Label { Text: "S"; Style: (RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, FontSize: 12); }
+        }
+        Button #DirSE {
+          Anchor: (Width: 56, Height: 36);
+          Background: (Color: #333333);
+          Label { Text: "SE"; Style: (RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, FontSize: 12); }
+        }
+      }
+    }
+  }
+}

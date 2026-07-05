@@ -1,0 +1,20 @@
+Group {
+    Anchor: (Width: 840, Height: 25);
+    LayoutMode: Left;
+    Padding: (Left: 8, Top: 3);
+
+    Label #GeneralName {
+        Text: "";
+        Anchor: (Width: 360, Height: 19);
+        Style: (FontSize: 14, TextColor: #e4edf8);
+    }
+
+    TextField #GeneralTextInput {
+        Anchor: (Width: 160, Height: 15);
+        Background: #070b11cc;
+        OutlineColor: #40516a;
+        OutlineSize: 1;
+        Padding: (Left: 5, Right: 5, Top: 1, Bottom: 1);
+        Style: (FontSize: 14, TextColor: #ffffff);
+    }
+}

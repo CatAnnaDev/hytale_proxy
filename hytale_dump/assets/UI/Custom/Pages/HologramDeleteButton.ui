@@ -1,0 +1,11 @@
+$C = "../Common.ui";
+
+Group #DeleteBtnRoot {
+  Anchor: (Full: 0);
+  LayoutMode: Top;
+
+  $C.@CancelTextButton #DeleteButton {
+    @Anchor = (Full: 0);
+    @Text = "DELETE HOLOGRAM";
+  }
+}

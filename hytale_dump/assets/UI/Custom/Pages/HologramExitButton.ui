@@ -1,0 +1,11 @@
+$C = "../Common.ui";
+
+Group #ExitBtnRoot {
+  Anchor: (Full: 0);
+  LayoutMode: Top;
+
+  $C.@SecondaryTextButton #ExitButton {
+    @Anchor = (Full: 0);
+    @Text = "CLOSE";
+  }
+}

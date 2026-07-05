@@ -1,0 +1,191 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {}
+
+$C.@Container {
+  Anchor: (Width: 600, Height: 600);
+
+  #Content {
+    LayoutMode: Top;
+    Padding: (Left: 20, Right: 20, Top: 20, Bottom: 20);
+
+    // NPC Name - Centered
+    Group {
+      LayoutMode: Left;
+      Anchor: (Height: 30);
+      Padding: (Bottom: 10);
+      
+      Label {FlexWeight: 1;} // Spacer left
+      
+      Label #NPCName {
+        Text: "NPC Name";
+        Style: (
+          TextColor: #ffd700(1),
+          FontSize: 18,
+          RenderBold: true
+        );
+      }
+      
+      Label {FlexWeight: 1;} // Spacer right
+    }
+
+    // Dialog Title - Centered
+    Group {
+      LayoutMode: Left;
+      Anchor: (Height: 30);
+      Padding: (Bottom: 10);
+      
+      Label {FlexWeight: 1;} // Spacer left
+      
+      Label #DialogTitle {
+        Text: "Dialog Title";
+        Style: (
+          TextColor: #ffffff(1),
+          FontSize: 16,
+          RenderBold: true
+        );
+      }
+      
+      Label {FlexWeight: 1;} // Spacer right
+    }
+
+    // Dialog Content - Scrollable, Left-aligned
+    Group {
+      LayoutMode: TopScrolling;
+      FlexWeight: 1;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Padding: (Top: 10, Bottom: 10);
+
+      Label #DialogContent {
+        Text: "Dialog content goes here...";
+        Style: (
+          TextColor: #ffffff(1),
+          FontSize: 14,
+          Wrap: true
+        );
+      }
+    }
+
+    // Answer Buttons - height fits visible buttons only so dialog content can expand above
+    Group #AnswerButtons {
+      LayoutMode: Top;
+      Padding: (Top: 10);
+
+      TextButton #AnswerButton1 {
+        Text: "Answer 1";
+        Style: (
+          Default: (Background: (Color: #4a90e2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Hovered: (Background: (Color: #5dade2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Pressed: (Background: (Color: #3498db(1)), LabelStyle: (TextColor: #ffffff(1)))
+        );
+        Anchor: (Height: 30);
+        Visible: false;
+      }
+
+      TextButton #AnswerButton2 {
+        Text: "Answer 2";
+        Style: (
+          Default: (Background: (Color: #4a90e2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Hovered: (Background: (Color: #5dade2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Pressed: (Background: (Color: #3498db(1)), LabelStyle: (TextColor: #ffffff(1)))
+        );
+        Anchor: (Height: 30, Top: 5);
+        Visible: false;
+      }
+
+      TextButton #AnswerButton3 {
+        Text: "Answer 3";
+        Style: (
+          Default: (Background: (Color: #4a90e2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Hovered: (Background: (Color: #5dade2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Pressed: (Background: (Color: #3498db(1)), LabelStyle: (TextColor: #ffffff(1)))
+        );
+        Anchor: (Height: 30, Top: 5);
+        Visible: false;
+      }
+
+      TextButton #AnswerButton4 {
+        Text: "Answer 4";
+        Style: (
+          Default: (Background: (Color: #4a90e2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Hovered: (Background: (Color: #5dade2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Pressed: (Background: (Color: #3498db(1)), LabelStyle: (TextColor: #ffffff(1)))
+        );
+        Anchor: (Height: 30, Top: 5);
+        Visible: false;
+      }
+
+      TextButton #AnswerButton5 {
+        Text: "Answer 5";
+        Style: (
+          Default: (Background: (Color: #4a90e2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Hovered: (Background: (Color: #5dade2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Pressed: (Background: (Color: #3498db(1)), LabelStyle: (TextColor: #ffffff(1)))
+        );
+        Anchor: (Height: 30, Top: 5);
+        Visible: false;
+      }
+
+      TextButton #AnswerButton6 {
+        Text: "Answer 6";
+        Style: (
+          Default: (Background: (Color: #4a90e2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Hovered: (Background: (Color: #5dade2(1)), LabelStyle: (TextColor: #ffffff(1))),
+          Pressed: (Background: (Color: #3498db(1)), LabelStyle: (TextColor: #ffffff(1)))
+        );
+        Anchor: (Height: 30, Top: 5);
+        Visible: false;
+      }
+    }
+
+    // Custom Buttons - Above navigation buttons (aligned like Next and Close when only 2 buttons visible)
+    Group {
+      LayoutMode: Left;
+      Anchor: (Height: 40);
+      Padding: (Left: 5, Right: 5, Top: 10, Bottom: 5);
+
+      $C.@SecondaryTextButton #CustomButton1 {
+        Text: "Custom Button 1";
+        FlexWeight: 1;
+        Anchor: (Left: 10, Height: 33);
+        Visible: false;
+      }
+
+      $C.@SecondaryTextButton #CustomButton2 {
+        Text: "Custom Button 2";
+        FlexWeight: 1;
+        Anchor: (Left: 10, Height: 33);
+        Visible: false;
+      }
+    }
+
+    // Navigation and Close Buttons - Fixed at bottom
+    Group {
+      LayoutMode: Left;
+      Anchor: (Height: 40);
+      Padding: (Left: 5, Right: 5, Top: 5);
+
+      $C.@SecondaryTextButton #PreviousButton {
+        Text: "Previous";
+        FlexWeight: 1;
+        Anchor: (Right: 5);
+        Visible: false;
+      }
+
+      $C.@SecondaryTextButton #NextButton {
+        Text: "Next";
+        FlexWeight: 1;
+        Anchor: (Left: 5);
+        Visible: false;
+      }
+
+      $C.@CancelTextButton #CloseButton {
+        Text: "Close";
+        FlexWeight: 1;
+        Anchor: (Left: 10);
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

@@ -1,0 +1,72 @@
+// Histatu ban-screen popup. Place under the client asset pack at:
+//   Common/UI/Custom/Pages/BanScreenPage.ui
+// so the "../Common.ui" import resolves (same location pattern JoinScreen uses).
+//
+// Element IDs the server-side page fills via UICommandBuilder.set("#Id.Property", value):
+//   #WindowTitle   -> "You Are Banned"
+//   #ServerLine    -> "Banned from Histatu Survival"      (bold, large)
+//   #DurationLine  -> "Duration: Permanent"  |  "Duration: 2d 4h 13m remaining"
+//   #ReasonLine    -> "Reason: Hate speech"
+//   #AppealButton  -> runs /appeal      (bound: EventData Type="Appeal")
+//   #UnderstandButton -> closes popup   (bound: EventData Type="Understand")
+
+$C = "../Common.ui";
+$Sounds = "../Sounds.ui";
+
+$C.@PageOverlay {
+  LayoutMode: Middle;
+
+  $C.@DecoratedContainer #WindowContainer {
+    Anchor: (Width: 560, Height: 360);
+
+    #Title {
+      $C.@Title #WindowTitle {
+        @Text = "You Are Banned";
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Top: 28, Left: 28, Right: 28, Bottom: 16);
+
+      Label #ServerLine {
+        Anchor: (Bottom: 16, Horizontal: 6);
+        Style: (...$C.@DefaultLabelStyle, RenderBold: true, FontSize: 22, Wrap: true, HorizontalAlignment: Center);
+        Text: "";
+      }
+
+      Label #DurationLine {
+        Anchor: (Bottom: 8, Horizontal: 6);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 17, Wrap: true, HorizontalAlignment: Center);
+        Text: "";
+      }
+
+      Label #ReasonLine {
+        Anchor: (Bottom: 22, Horizontal: 6);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 17, Wrap: true, HorizontalAlignment: Center);
+        Text: "";
+      }
+
+      Group #ButtonRow {
+        LayoutMode: Center;
+        Anchor: (Top: 12);
+
+        $C.@SecondaryTextButton #AppealButton {
+          @Sounds = $Sounds.@ButtonsLight;
+          @Anchor = (Horizontal: 6);
+          Text: "Ban Appeals";
+          FlexWeight: 1;
+        }
+
+        $C.@TextButton #UnderstandButton {
+          @Sounds = $Sounds.@ButtonsLight;
+          @Anchor = (Horizontal: 6);
+          Text: "I Understand";
+          FlexWeight: 1;
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

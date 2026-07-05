@@ -1,0 +1,90 @@
+$C = "../Common.ui";
+
+@CustomLabelStyle = LabelStyle(
+  FontSize: 18,
+  TextColor: #bfcdd5,
+  RenderBold: true,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center
+);
+
+@CustomStyle = TextButtonStyle(
+  Default: (Background: $C.@DefaultSquareButtonDefaultBackground, LabelStyle: @CustomLabelStyle),
+  Hovered: (Background: $C.@DefaultSquareButtonDefaultBackground, LabelStyle: @CustomLabelStyle),
+  Pressed: (Background: $C.@DefaultSquareButtonPressedBackground, LabelStyle: @CustomLabelStyle),
+  Disabled: (Background: $C.@DefaultSquareButtonDisabledBackground, LabelStyle: @CustomLabelStyle),
+  Sounds: $C.@ButtonSounds,
+);
+
+$C.@PageOverlay {}
+
+$C.@Container {
+  Anchor: (Width: 675, Height: 420);
+
+  #Title {
+    $C.@Title {
+      @Text = "Server Portal Settings";
+    }
+  }
+
+  #Content {
+    LayoutMode: Top;
+    Padding: (Left: 30, Right: 30, Top: 30);
+
+    Label {
+      Text: "Portal status:";
+      Style: (FontSize: 18, TextColor: #aaaaaa);
+      Anchor: (Bottom: 8);
+    }
+
+    Group #StatusRow {
+      Anchor: (Width: 240, Height: 32, Bottom: 26);
+      LayoutMode: Top;
+
+      $C.@DropdownBox #StatusSelect {
+        @Anchor = (Horizontal: 0, Height: 32);
+        Value: "on";
+        DropdownEntry { Value: "on"; Text: "ON - Portal active"; }
+        DropdownEntry { Value: "off"; Text: "OFF - Portal disabled"; }
+      }
+    }
+
+    Label {
+      Text: "Enter the target server address:";
+      Style: (FontSize: 18, TextColor: #aaaaaa);
+      Anchor: (Bottom: 12);
+    }
+
+    Label {
+      Text: "Format: hostname or hostname:port (e.g., play.example.com)";
+      Style: (FontSize: 15, TextColor: #666666);
+      Anchor: (Bottom: 15);
+    }
+
+    $C.@TextField #AddressInput {
+      Anchor: (Height: 48, Bottom: 30);
+    }
+
+    Group #Buttons {
+      LayoutMode: Left;
+
+      $C.@TextButton #SaveBtn {
+        FlexWeight: 1;
+        Anchor: (Height: 42, Right: 12);
+        Padding: (Left: 22, Right: 22, Top: 9, Bottom: 9);
+        Text: "Save";
+        Style: @CustomStyle;
+      }
+
+      $C.@TextButton #CancelBtn {
+        FlexWeight: 1;
+        Anchor: (Height: 42, Left: 12);
+        Padding: (Left: 22, Right: 22, Top: 9, Bottom: 9);
+        Text: "Cancel";
+        Style: @CustomStyle;
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

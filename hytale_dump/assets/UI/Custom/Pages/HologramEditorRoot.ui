@@ -1,0 +1,33 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay #HologramEditorRoot {
+  LayoutMode: CenterMiddle;
+
+  Group #Layout {
+    Anchor: (Width: 1700, Height: 960);
+
+    Group #PanelMainSlot {
+      Anchor: (Width: 560, Height: 800, Left: 20, Top: 20);
+    }
+
+    Group #PanelPreviewSlot {
+      Anchor: (Width: 460, Height: 800, Left: 600, Top: 20);
+    }
+
+    Group #PanelReferenceSlot {
+      Anchor: (Width: 600, Height: 800, Left: 1080, Top: 20);
+    }
+
+    Group #MoveButtonSlot {
+      Anchor: (Width: 240, Height: 50, Left: 180, Top: 860);
+    }
+
+    Group #DeleteButtonSlot {
+      Anchor: (Width: 280, Height: 50, Left: 700, Top: 860);
+    }
+
+    Group #ExitButtonSlot {
+      Anchor: (Width: 180, Height: 50, Left: 1290, Top: 860);
+    }
+  }
+}

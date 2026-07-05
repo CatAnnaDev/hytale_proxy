@@ -1,0 +1,505 @@
+Group #HubStatusPanel {
+  Anchor: (Right: 20, Top: 450, Height: 445, Width: 185);
+  Background: (Color: #1B2A3A60);
+  Padding: (Horizontal: 11, Vertical: 9);
+  LayoutMode: Top;
+  
+  Group #HistatuLogo {
+    Anchor: (Left: 49, Top: 0, Height: 64, Width: 64);
+    Visible: true;
+  }
+  
+  Label #LogoGap0 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #LogoGap1 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #LogoGap2 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #LogoGap3 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #LogoGap4 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #StatusTitle {
+    Text: "Server Status";
+    Style: (
+      FontSize: 15,
+      TextColor: #5555ff,
+      HorizontalAlignment: Center
+    );
+    Anchor: (Horizontal: 0, Top: 0);
+    Visible: true;
+  }
+  
+  Label #Line0 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line1 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line2 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line3 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line4 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line5 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line6 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line7 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line8 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line9 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line10 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line11 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line12 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line13 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line14 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line15 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line16 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line17 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line18 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line19 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line20 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line21 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line22 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line23 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line24 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line25 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line26 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line27 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line28 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line29 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line30 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line31 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line32 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line33 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line34 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line35 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line36 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line37 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line38 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #Line39 {
+    Text: "";
+    Style: (
+      FontSize: 14,
+      TextColor: #ffffff
+    );
+    Anchor: (Left: 0, Top: 0);
+    Visible: false;
+  }
+  
+  Label #FooterLabel1 {
+    Text: "Histatu Network";
+    Style: (
+      FontSize: 12,
+      TextColor: #aa0000,
+      HorizontalAlignment: Center
+    );
+    Anchor: (Horizontal: 0, Top: 0);
+    Visible: true;
+  }
+  
+  Label #TotalPlayingLabel {
+    Text: "";
+    Style: (
+      FontSize: 12,
+      TextColor: #aaaaaa,
+      HorizontalAlignment: Center
+    );
+    Anchor: (Horizontal: 0, Top: 0);
+    Visible: true;
+  }
+  
+  Label #FooterLabel2 {
+    Text: "play.histatu.net";
+    Style: (
+      FontSize: 12,
+      TextColor: #55ff55,
+      HorizontalAlignment: Center
+    );
+    Anchor: (Horizontal: 0, Top: 0);
+    Visible: true;
+  }
+}

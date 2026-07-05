@@ -1,0 +1,34 @@
+Group {
+    Anchor: (Width: 840, Height: 44);
+    LayoutMode: Left;
+    Background: #101722b3;
+    OutlineColor: #25314599;
+    OutlineSize: 1;
+    Padding: (Left: 10, Right: 10, Top: 6, Bottom: 6);
+
+    Label #LogBadge {
+        Text: "";
+        Anchor: (Width: 64, Height: 20);
+        Background: #475569;
+        Padding: (Left: 8, Top: 3);
+        Style: (FontSize: 11, TextColor: #ffffff, RenderBold: true);
+    }
+
+    Group #LogText {
+        Anchor: (Width: 746, Height: 32);
+        LayoutMode: Top;
+        Padding: (Left: 10);
+
+        Label #LogTextLine1 {
+            Text: "";
+            Anchor: (Width: 736, Height: 16);
+            Style: (FontSize: 11, TextColor: #e4edf8);
+        }
+
+        Label #LogTextLine2 {
+            Text: "";
+            Anchor: (Width: 736, Height: 16);
+            Style: (FontSize: 11, TextColor: #a9b8cb);
+        }
+    }
+}

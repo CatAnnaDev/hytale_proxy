@@ -1,0 +1,31 @@
+Group {
+    @CompactDropdownStyle = DropdownBoxStyle(
+        DefaultBackground: #070b11cc,
+        PanelBackground: #070b11,
+        LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff),
+        EntryHeight: 16,
+        EntriesInViewport: 2,
+        HorizontalEntryPadding: 5,
+        EntryLabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff),
+        SelectedEntryLabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff),
+        HoveredEntryBackground: #1d2838,
+        PressedEntryBackground: #2f6fed,
+        PanelPadding: 2,
+        PanelWidth: 150
+    );
+
+    Anchor: (Width: 840, Height: 25);
+    LayoutMode: Left;
+    Padding: (Left: 8, Top: 3);
+
+    Label #GeneralName {
+        Text: "";
+        Anchor: (Width: 360, Height: 19);
+        Style: (FontSize: 14, TextColor: #e4edf8);
+    }
+
+    DropdownBox #GeneralBooleanInput {
+        Anchor: (Width: 130, Height: 15);
+        Style: @CompactDropdownStyle;
+    }
+}

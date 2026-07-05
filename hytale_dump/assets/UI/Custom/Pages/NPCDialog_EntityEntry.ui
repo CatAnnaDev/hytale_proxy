@@ -1,0 +1,59 @@
+$C = "../Common.ui";
+
+Group {
+  LayoutMode: Top;
+  Anchor: (Height: 50);
+  Background: $C.@InputBoxBackground;
+  Padding: (Top: 6, Bottom: 6, Left: 10, Right: 10);
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 20);
+    FlexWeight: 1;
+
+    Label #EntityName {
+      Style: (
+        FontSize: 13,
+        RenderBold: true,
+        TextColor: #ffffff,
+        VerticalAlignment: Center
+      );
+      Anchor: (Left: 5, Vertical: 0);
+      FlexWeight: 1;
+    }
+
+    Label #EntityType {
+      Style: (
+        FontSize: 11,
+        TextColor: #96a9be,
+        VerticalAlignment: Center
+      );
+      Anchor: (Width: 120, Right: 5, Vertical: 0);
+    }
+  }
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 18);
+    FlexWeight: 1;
+    Padding: (Top: 2);
+
+    Label #NPCLinkStatus {
+      Style: (
+        FontSize: 11,
+        TextColor: #7f8c8d,
+        VerticalAlignment: Center
+      );
+      Anchor: (Left: 5, Vertical: 0);
+      FlexWeight: 1;
+      Text: "";
+    }
+
+    $C.@SecondaryTextButton #SelectButton {
+      Anchor: (Width: 70, Right: 5, Vertical: 0);
+      Padding: (Left: 6, Right: 6, Top: 2, Bottom: 2);
+      Text: "Link";
+      Overscroll: false;
+    }
+  }
+}

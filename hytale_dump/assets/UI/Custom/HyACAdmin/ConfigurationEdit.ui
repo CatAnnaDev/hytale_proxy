@@ -1,0 +1,176 @@
+Group #HyACAdminRoot {
+    @ActiveTabButtonStyle = TextButtonStyle(
+        Default: TextButtonStyleState(Background: #2f6fed, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Hovered: TextButtonStyleState(Background: #4f86ff, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Pressed: TextButtonStyleState(Background: #1d4ed8, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true))
+    );
+    @InactiveTabButtonStyle = TextButtonStyle(
+        Default: TextButtonStyleState(Background: #1d2838, LabelStyle: LabelStyle(FontSize: 14, TextColor: #d7e0ec)),
+        Hovered: TextButtonStyleState(Background: #2b3a50, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff)),
+        Pressed: TextButtonStyleState(Background: #172132, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff))
+    );
+    @SaveButtonStyle = TextButtonStyle(
+        Default: TextButtonStyleState(Background: #15803d, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Hovered: TextButtonStyleState(Background: #16a34a, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Pressed: TextButtonStyleState(Background: #166534, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true))
+    );
+    @CancelButtonStyle = TextButtonStyle(
+        Default: TextButtonStyleState(Background: #475569, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Hovered: TextButtonStyleState(Background: #64748b, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true)),
+        Pressed: TextButtonStyleState(Background: #334155, LabelStyle: LabelStyle(FontSize: 14, TextColor: #ffffff, RenderBold: true))
+    );
+    @AdminScrollbarStyle = ScrollbarStyle(
+        Spacing: 12,
+        Size: 10
+    );
+
+    Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 0);
+    LayoutMode: MiddleCenter;
+
+    Group #HyACAdminPanel {
+        Anchor: (Width: 920, Height: 720);
+        LayoutMode: Top;
+        Background: #0b1018d9;
+        OutlineColor: #3b4a5e99;
+        OutlineSize: 1;
+        Padding: (Left: 22, Right: 22, Top: 20, Bottom: 20);
+
+        Group #Header {
+            Anchor: (Width: 876, Height: 70);
+            LayoutMode: Top;
+
+            Label #Title {
+                Text: "HyAC Admin";
+                Anchor: (Width: 876, Height: 36);
+                Style: (FontSize: 28, TextColor: #ffffff, RenderBold: true);
+            }
+
+            Label #Subtitle {
+                Text: "Configuration edit mode";
+                Anchor: (Width: 876, Height: 24);
+                Style: (FontSize: 15, TextColor: #92a2b7);
+            }
+        }
+
+        Group #Tabs {
+            Anchor: (Width: 876, Height: 44);
+            LayoutMode: Left;
+            Background: #0f1621cc;
+            OutlineColor: #26324699;
+            OutlineSize: 1;
+            Padding: (Left: 8, Right: 8, Top: 6, Bottom: 6);
+
+            TextButton #PlayerDatabaseTab {
+                Text: "Player Database";
+                Anchor: (Width: 176, Height: 32);
+                Background: #1d2838;
+                Style: @InactiveTabButtonStyle;
+                Padding: (Left: 12, Right: 12, Top: 6, Bottom: 6);
+            }
+
+            TextButton #ConfigurationTab {
+                Text: "Configuration";
+                Anchor: (Width: 158, Height: 32);
+                Background: #2f6fed;
+                Style: @ActiveTabButtonStyle;
+                Padding: (Left: 12, Right: 12, Top: 6, Bottom: 6);
+            }
+
+            TextButton #PunishmentLogsTab {
+                Text: "Punishment Logs";
+                Anchor: (Width: 176, Height: 32);
+                Background: #1d2838;
+                Style: @InactiveTabButtonStyle;
+                Padding: (Left: 12, Right: 12, Top: 6, Bottom: 6);
+            }
+        }
+
+        Group #ContentScroller {
+            Anchor: (Width: 876, Height: 546);
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: @AdminScrollbarStyle;
+
+        Group #ChecksSection {
+            Anchor: (Width: 876, Height: 540);
+            LayoutMode: Top;
+            Background: #101722b3;
+            OutlineColor: #25314599;
+            OutlineSize: 1;
+            Padding: (Left: 18, Right: 18, Top: 14, Bottom: 14);
+
+            Group #ChecksActions {
+                Anchor: (Width: 840, Height: 38);
+                LayoutMode: Left;
+
+                Label #ChecksTitle {
+                    Text: "Checks";
+                    Anchor: (Width: 560, Height: 32);
+                    Style: (FontSize: 20, TextColor: #ffffff, RenderBold: true);
+                }
+
+                TextButton #SaveButton {
+                    Text: "Save";
+                    Anchor: (Width: 104, Height: 30);
+                    Background: #15803d;
+                    Style: @SaveButtonStyle;
+                    Padding: (Left: 12, Right: 12, Top: 6, Bottom: 6);
+                }
+
+                TextButton #CancelButton {
+                    Text: "Cancel";
+                    Anchor: (Width: 104, Height: 30);
+                    Background: #475569;
+                    Style: @CancelButtonStyle;
+                    Padding: (Left: 12, Right: 12, Top: 6, Bottom: 6);
+                }
+            }
+
+            Label #CheckCount {
+                Text: "Editing check and general settings";
+                Anchor: (Width: 840, Height: 28);
+                Style: (FontSize: 14, TextColor: #a9b8cb);
+            }
+
+            Group #CheckHeader {
+                Anchor: (Width: 840, Height: 24);
+                LayoutMode: Left;
+                Background: #0b1018cc;
+                Padding: (Left: 8, Top: 5);
+
+                Label { Text: "Check"; Anchor: (Width: 118, Height: 16); Style: (FontSize: 14, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "State"; Anchor: (Width: 86, Height: 16); Style: (FontSize: 14, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Preset"; Anchor: (Width: 124, Height: 16); Style: (FontSize: 14, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Mitigation"; Anchor: (Width: 96, Height: 16); Style: (FontSize: 14, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Punishable"; Anchor: (Width: 96, Height: 16); Style: (FontSize: 14, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Kick"; Anchor: (Width: 62, Height: 16); Style: (FontSize: 14, TextColor: #ffffff, RenderBold: true); }
+                Label { Text: "Ban"; Anchor: (Width: 62, Height: 16); Style: (FontSize: 14, TextColor: #ffffff, RenderBold: true); }
+            }
+
+            Group #EditRows {
+                Anchor: (Width: 840, Height: 420);
+                LayoutMode: Top;
+            }
+        }
+
+        Group #GeneralSection {
+            Anchor: (Width: 876, Height: 275);
+            LayoutMode: Top;
+            Background: #101722b3;
+            OutlineColor: #25314599;
+            OutlineSize: 1;
+            Padding: (Left: 18, Right: 18, Top: 14, Bottom: 14);
+
+            Label #GeneralTitle {
+                Text: "General";
+                Anchor: (Width: 840, Height: 32);
+                Style: (FontSize: 20, TextColor: #ffffff, RenderBold: true);
+            }
+
+            Group #GeneralEditRows {
+                Anchor: (Width: 840, Height: 205);
+                LayoutMode: Top;
+            }
+        }
+        }
+    }
+}

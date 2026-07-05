@@ -1,0 +1,11 @@
+$C = "../Common.ui";
+
+Group #SelectItemRoot {
+  Anchor: (Height: 30, Bottom: 3);
+  LayoutMode: Top;
+
+  $C.@SmallSecondaryTextButton #SelectItemButton {
+    @Anchor = (Horizontal: 0, Height: 30);
+    @Text = "Hologram";
+  }
+}

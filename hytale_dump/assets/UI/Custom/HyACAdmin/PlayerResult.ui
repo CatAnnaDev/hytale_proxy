@@ -1,0 +1,21 @@
+Button {
+    @PlayerResultButtonStyle = ButtonStyle(
+        Default: ButtonStyleState(Background: #1c2634d9),
+        Hovered: ButtonStyleState(Background: #26364bd9),
+        Pressed: ButtonStyleState(Background: #172132d9)
+    );
+
+    Anchor: (Width: 852, Height: 44);
+    LayoutMode: Left;
+    Background: #1c2634d9;
+    Style: @PlayerResultButtonStyle;
+    OutlineColor: #33445bcc;
+    OutlineSize: 1;
+    Padding: (Left: 14, Right: 14, Top: 10, Bottom: 8);
+
+    Label #PlayerResultText {
+        Text: "";
+        Anchor: (Width: 824, Height: 24);
+        Style: (FontSize: 13, TextColor: #edf4ff);
+    }
+}

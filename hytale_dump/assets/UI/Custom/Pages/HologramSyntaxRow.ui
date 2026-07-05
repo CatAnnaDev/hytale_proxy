@@ -1,0 +1,43 @@
+$C = "../Common.ui";
+
+Group #SyntaxRowRoot {
+  Anchor: (Height: 34, Bottom: 3);
+  LayoutMode: Left;
+  Padding: (Vertical: 2);
+
+  Group #SyntaxCodeWrap {
+    Anchor: (Width: 240, Height: 30, Right: 4);
+    LayoutMode: Top;
+    Background: (Color: #0d1117);
+    Padding: (Horizontal: 6, Vertical: 4);
+
+    Label #SyntaxCode {
+      FlexWeight: 1;
+      Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, TextColor: #c9d1d9, VerticalAlignment: Center);
+      Text: "";
+    }
+  }
+
+  Group #SyntaxDescWrap {
+    FlexWeight: 1;
+    Anchor: (Height: 30, Right: 4);
+    LayoutMode: Top;
+    Padding: (Vertical: 6);
+
+    Label #SyntaxDesc {
+      FlexWeight: 1;
+      Style: (...$C.@DefaultLabelStyle, FontSize: 10, TextColor: #96a9be, VerticalAlignment: Center);
+      Text: "";
+    }
+  }
+
+  Group #SyntaxInsertWrap {
+    Anchor: (Width: 76, Height: 30);
+    LayoutMode: Top;
+
+    $C.@SmallTertiaryTextButton #SyntaxInsertBtn {
+      @Anchor = (Horizontal: 0, Height: 30);
+      @Text = "INSERT";
+    }
+  }
+}

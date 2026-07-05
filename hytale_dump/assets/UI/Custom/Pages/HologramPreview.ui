@@ -1,0 +1,113 @@
+$C = "../Common.ui";
+
+Group #PreviewPanelRoot {
+  Anchor: (Full: 0);
+  LayoutMode: Top;
+  Background: (TexturePath: "../Common/ContainerFullPatch.png", Border: 16);
+  Padding: (Full: 14);
+
+  Label #PreviewHeader {
+    Anchor: (Height: 22, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, RenderUppercase: true, TextColor: #d2deff, HorizontalAlignment: Center);
+    Text: "LIVE PREVIEW";
+  }
+
+  Label #PreviewName {
+    Anchor: (Height: 26, Bottom: 6);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 18, RenderBold: true, TextColor: #ffaa00, HorizontalAlignment: Center);
+    Text: "";
+  }
+
+  $C.@ContentSeparator { @Anchor = (Bottom: 6); }
+
+  Label #PreviewLinesHeader {
+    Anchor: (Height: 14, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #7be37c);
+    Text: "Lines Rendering:";
+  }
+
+  Group #PreviewLinesContainer {
+    FlexWeight: 1;
+    Anchor: (Bottom: 8);
+    Background: (Color: #0a0f17);
+    Padding: (Full: 6);
+
+    Group #PreviewLines {
+      FlexWeight: 1;
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    }
+  }
+
+  $C.@ContentSeparator { @Anchor = (Bottom: 6); }
+
+  Label #PreviewMetaHeader {
+    Anchor: (Height: 14, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #7be37c);
+    Text: "Properties:";
+  }
+
+  Group #PreviewPositionRow {
+    LayoutMode: Left;
+    Anchor: (Height: 18, Bottom: 3);
+
+    Label {
+      Anchor: (Width: 90);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #96a9be);
+      Text: "Position:";
+    }
+    Label #PreviewPosition {
+      FlexWeight: 1;
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, TextColor: #ffffff);
+      Text: "";
+    }
+  }
+
+  Group #PreviewWorldRow {
+    LayoutMode: Left;
+    Anchor: (Height: 18, Bottom: 3);
+
+    Label {
+      Anchor: (Width: 90);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #96a9be);
+      Text: "World:";
+    }
+    Label #PreviewWorld {
+      FlexWeight: 1;
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #ffffff);
+      Text: "";
+    }
+  }
+
+  Group #PreviewFacingRow {
+    LayoutMode: Left;
+    Anchor: (Height: 18, Bottom: 3);
+
+    Label {
+      Anchor: (Width: 90);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #96a9be);
+      Text: "Facing:";
+    }
+    Label #PreviewFacing {
+      FlexWeight: 1;
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, TextColor: #ffaa00);
+      Text: "";
+    }
+  }
+
+  Group #PreviewLineCountRow {
+    LayoutMode: Left;
+    Anchor: (Height: 18);
+
+    Label {
+      Anchor: (Width: 90);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #96a9be);
+      Text: "Line count:";
+    }
+    Label #PreviewLineCount {
+      FlexWeight: 1;
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, TextColor: #ffffff);
+      Text: "";
+    }
+  }
+}

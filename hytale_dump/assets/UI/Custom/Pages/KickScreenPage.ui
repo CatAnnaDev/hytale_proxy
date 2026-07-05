@@ -1,0 +1,59 @@
+// Histatu kick-screen popup. Place under the client asset pack at:
+//   Common/UI/Custom/Pages/KickScreenPage.ui
+// so the "../Common.ui" import resolves (same location pattern as BanScreenPage.ui).
+//
+// Element IDs the server-side page fills via UICommandBuilder.set("#Id.Property", value):
+//   #WindowTitle      -> "You Were Kicked"
+//   #ServerLine       -> "Kicked from Histatu Survival"   (bold, large)
+//   #ReasonLine       -> "Reason: Spamming chat"
+//   #UnderstandButton -> closes popup   (bound: EventData Action="understand")
+//
+// Distinct from the ban screen: no duration line, and a single button (no appeals).
+
+$C = "../Common.ui";
+$Sounds = "../Sounds.ui";
+
+$C.@PageOverlay {
+  LayoutMode: Middle;
+
+  $C.@DecoratedContainer #WindowContainer {
+    Anchor: (Width: 520, Height: 300);
+
+    #Title {
+      $C.@Title #WindowTitle {
+        @Text = "You Were Kicked";
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Top: 30, Left: 28, Right: 28, Bottom: 16);
+
+      Label #ServerLine {
+        Anchor: (Bottom: 18, Horizontal: 6);
+        Style: (...$C.@DefaultLabelStyle, RenderBold: true, FontSize: 22, Wrap: true, HorizontalAlignment: Center);
+        Text: "";
+      }
+
+      Label #ReasonLine {
+        Anchor: (Bottom: 24, Horizontal: 6);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 17, Wrap: true, HorizontalAlignment: Center);
+        Text: "";
+      }
+
+      Group #ButtonRow {
+        LayoutMode: Center;
+        Anchor: (Top: 14);
+
+        $C.@TextButton #UnderstandButton {
+          @Sounds = $Sounds.@ButtonsLight;
+          @Anchor = (Horizontal: 6);
+          Text: "I Understand";
+          FlexWeight: 1;
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

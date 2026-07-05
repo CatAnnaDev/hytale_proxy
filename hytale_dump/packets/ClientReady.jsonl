@@ -1,0 +1,2 @@
+{"dir":"C2S","data":{"_head_hex":"01 00","_id":105,"_len":2,"_packet":"ClientReady"}}
+{"dir":"C2S","data":{"_head_hex":"01 01","_id":105,"_len":2,"_packet":"ClientReady"}}

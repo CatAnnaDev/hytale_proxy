@@ -1,0 +1,770 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {}
+
+$C.@Container {
+  Anchor: (Width: 1300, Height: 950);
+
+  #Title {
+    Group {
+      $C.@Title {
+        @Text = "NPC DIALOG ADMIN";
+      }
+    }
+  }
+
+  #Content {
+    LayoutMode: Left;
+    Padding: (Full: 20);
+    Anchor: (Height: 890);
+
+    // Entity Selection Panel (Left Side) - 5-block radius = fewer entities
+    Group #EntitySelectionPanel {
+      LayoutMode: Top;
+      Anchor: (Width: 430);
+      Background: #19252F;
+      Padding: (Full: 15);
+
+      Label {
+        Text: "Entity Selection";
+        Style: (
+          FontSize: 18,
+          RenderBold: true,
+          TextColor: #bfcdd5,
+          RenderUppercase: true
+        );
+        Anchor: (Height: 30);
+        Padding: (Bottom: 10);
+      }
+
+      Group #EntityList {
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Anchor: (Height: 140);
+        Background: #2a3a47(0.9);
+        Padding: (Full: 10);
+      }
+
+      // Action Buttons
+      Group #ActionButtons {
+        LayoutMode: Top;
+        Padding: (Top: 10);
+
+        $C.@SecondaryTextButton #CreateNPCButton {
+          Text: "Create NPC";
+          Anchor: (Height: 35);
+          Padding: (Bottom: 10);
+        }
+
+        $C.@SecondaryTextButton #SaveNPCButton {
+          Text: "Save NPC";
+          Anchor: (Height: 35);
+          Padding: (Bottom: 10);
+        }
+
+        $C.@SecondaryTextButton #AddPageButton {
+          Text: "Add Page";
+          Anchor: (Height: 35);
+          Padding: (Bottom: 10);
+        }
+
+        $C.@CancelTextButton #DeleteNPCButton {
+          Text: "Delete NPC";
+          Anchor: (Height: 35);
+          Padding: (Bottom: 10);
+        }
+
+        // Frozen State
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Bottom: 10, Top: 5);
+
+        Label {
+          Text: "Frozen:";
+          Style: (
+            TextColor: #e8f0f5(1),
+            FontSize: 12,
+            VerticalAlignment: Center
+          );
+          Anchor: (Width: 100);
+        }
+
+          $C.@CheckBox #Frozen {
+            Anchor: (Left: 10, Width: 22, Height: 22);
+            Background: (TexturePath: "Common/CheckBoxFrame.png", Border: 7);
+          }
+
+          Label {
+            Text: "Entity cannot move";
+            Style: (
+              TextColor: #96a9be(1),
+              FontSize: 11,
+              VerticalAlignment: Center
+            );
+            Anchor: (Left: 10);
+          }
+        }
+
+        // Non-Hostile State
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Bottom: 10);
+
+          Label {
+            Text: "Non-Hostile:";
+            Style: (
+              TextColor: #e8f0f5(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 100);
+          }
+
+          $C.@CheckBox #NonHostile {
+            Anchor: (Left: 10, Width: 22, Height: 22);
+            Background: (TexturePath: "Common/CheckBoxFrame.png", Border: 7);
+          }
+
+          Label {
+            Text: "Entity cannot attack";
+            Style: (
+              TextColor: #96a9be(1),
+              FontSize: 11,
+              VerticalAlignment: Center
+            );
+            Anchor: (Left: 10);
+          }
+        }
+
+        // Invulnerable State
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Bottom: 10);
+
+          Label {
+            Text: "Invulnerable:";
+            Style: (
+              TextColor: #e8f0f5(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 100);
+          }
+
+          $C.@CheckBox #Invulnerable {
+            Anchor: (Left: 10, Width: 22, Height: 22);
+            Background: (TexturePath: "Common/CheckBoxFrame.png", Border: 7);
+            Value: true;
+          }
+
+          Label {
+            Text: "Entity cannot take damage";
+            Style: (
+              TextColor: #96a9be(1),
+              FontSize: 11,
+              VerticalAlignment: Center
+            );
+            Anchor: (Left: 10);
+          }
+        }
+
+        // Show Nameplate
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Bottom: 10);
+
+          Label {
+            Text: "Show Nameplate:";
+            Style: (
+              TextColor: #e8f0f5(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 120);
+          }
+
+          $C.@CheckBox #ShowNameplate {
+            Anchor: (Left: 10, Width: 22, Height: 22);
+            Background: (TexturePath: "Common/CheckBoxFrame.png", Border: 7);
+            Value: false;
+          }
+
+          Label {
+            Text: "Name above entity";
+            Style: (
+              TextColor: #96a9be(1),
+              FontSize: 11,
+              VerticalAlignment: Center
+            );
+            Anchor: (Left: 10);
+          }
+        }
+
+        // Nameplate Text
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Bottom: 10);
+
+          Label {
+            Text: "Nameplate Text:";
+            Style: (
+              TextColor: #e8f0f5(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 120);
+          }
+
+          $C.@TextField #NameplateText {
+            FlexWeight: 1;
+            Anchor: (Left: 10, Height: 28);
+            Style: $C.@DefaultInputFieldStyle;
+            PlaceholderText: "Custom text (blank = NPC name)";
+          }
+        }
+
+        // Idle Animation
+        Group {
+          LayoutMode: Top;
+          Padding: (Bottom: 10);
+
+          Group {
+            LayoutMode: Left;
+            Anchor: (Height: 38);
+            Padding: (Bottom: 10);
+
+            Label {
+              Text: "Idle Animation:";
+              Style: (
+                TextColor: #e8f0f5(1),
+                FontSize: 12,
+                VerticalAlignment: Center
+              );
+              Anchor: (Width: 120);
+            }
+
+            $C.@CheckBox #IdleAnimation {
+              Anchor: (Left: 10, Width: 22, Height: 22);
+              Background: (TexturePath: "Common/CheckBoxFrame.png", Border: 7);
+            }
+
+            Label {
+              Text: "Enable idle animation";
+              Style: (
+                TextColor: #96a9be(1),
+                FontSize: 11,
+                VerticalAlignment: Center
+              );
+              Anchor: (Left: 10);
+            }
+          }
+
+          // Animation Selection List (scrollable)
+          Group #AnimationList {
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+            Anchor: (Height: 175);
+            Background: #2a3a47(0.6);
+            Padding: (Full: 5);
+          }
+        }
+      }
+    }
+
+    // Right Side Container (Scrollable Panel + Fixed Dialog Section)
+    Group {
+      LayoutMode: Top;
+      FlexWeight: 1;
+
+    // Admin Form Panel (Right Side)
+    Group #AdminFormPanel {
+      LayoutMode: Top;
+
+    // NPC Count
+    Label #NPCCount {
+      Anchor: (Height: 30);
+      Text: "0 NPCs configured";
+      Style: (
+        TextColor: #ffffff(1),
+        FontSize: 14
+      );
+      Padding: (Bottom: 10);
+    }
+
+    // NPC Selection
+    Group {
+      LayoutMode: Top;
+      Anchor: (Height: 60);
+      Padding: (Bottom: 10);
+
+      Label {
+        Text: "Select NPC:";
+        Style: (
+          TextColor: #ffffff(1),
+          FontSize: 12
+        );
+        Anchor: (Bottom: 5);
+      }
+
+      $C.@DropdownBox #NPCSelect {
+        Anchor: (Height: 32, Width: 250);
+      }
+    }
+
+    // NPC Info Section - ItemBlacklist style
+    Group #NPCInfoSection {
+      LayoutMode: Top;
+      Padding: (Top: 10, Bottom: 10);
+      Background: #19252F;
+
+      Label {
+        Text: "NPC Information";
+        Style: (
+          FontSize: 18,
+          RenderBold: true,
+          TextColor: #bfcdd5,
+          RenderUppercase: true
+        );
+        Anchor: (Bottom: 10);
+      }
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 38);
+        Padding: (Bottom: 10);
+
+        Label {
+          Text: "NPC Name:";
+          Style: (
+            TextColor: #ffffff(1),
+            FontSize: 12,
+            VerticalAlignment: Center
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@TextField #NPCName {
+          FlexWeight: 1;
+          Anchor: (Left: 10);
+        }
+      }
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 38);
+        Padding: (Bottom: 10);
+
+        Label {
+          Text: "NPC Title:";
+          Style: (
+            TextColor: #ffffff(1),
+            FontSize: 12,
+            VerticalAlignment: Center
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@TextField #NPCTitle {
+          FlexWeight: 1;
+          Anchor: (Left: 10);
+        }
+      }
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 38);
+        Padding: (Bottom: 10);
+
+        Label {
+          Text: "Interaction Hint:";
+          Style: (
+            TextColor: #ffffff(1),
+            FontSize: 12,
+            VerticalAlignment: Center
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@TextField #InteractionHint {
+          FlexWeight: 1;
+          Anchor: (Left: 10);
+        }
+      }
+
+      // Prevent Close Until Last Page
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 38);
+        Padding: (Bottom: 10);
+
+        Label {
+          Text: "Prevent Close:";
+          Style: (
+            TextColor: #ffffff(1),
+            FontSize: 12,
+            VerticalAlignment: Center
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@CheckBox #PreventCloseUntilLastPage {
+          Anchor: (Left: 10, Width: 22, Height: 22);
+          Background: (TexturePath: "Common/CheckBoxFrame.png", Border: 7);
+        }
+
+        Label {
+          Text: "Disable close button until last page";
+          Style: (
+            TextColor: #aaaaaa(1),
+            FontSize: 11,
+            VerticalAlignment: Center
+          );
+          Anchor: (Left: 10);
+        }
+      }
+
+      // Enable Previous Button
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 38);
+        Padding: (Bottom: 0);
+
+        Label {
+          Text: "Enable Previous:";
+          Style: (
+            TextColor: #ffffff(1),
+            FontSize: 12,
+            VerticalAlignment: Center
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@CheckBox #EnablePreviousButton {
+          Anchor: (Left: 10, Width: 22, Height: 22);
+          Background: (TexturePath: "Common/CheckBoxFrame.png", Border: 7);
+        }
+
+        Label {
+          Text: "Show previous button in dialog";
+          Style: (
+            TextColor: #aaaaaa(1),
+            FontSize: 11,
+            VerticalAlignment: Center
+          );
+          Anchor: (Left: 10);
+        }
+      }
+    }
+
+    // Page Selection
+    Group {
+      LayoutMode: Top;
+      Anchor: (Height: 60);
+      Padding: (Top: 10, Bottom: 10);
+
+      Label {
+        Text: "Select Page:";
+        Style: (
+          TextColor: #ffffff(1),
+          FontSize: 12
+        );
+        Anchor: (Bottom: 5);
+      }
+
+      $C.@DropdownBox #PageSelect {
+        Anchor: (Height: 32, Width: 250);
+        Visible: false;
+      }
+    }
+    }
+
+    // Dialog Content Section - ItemBlacklist style
+    Group #DialogContentSection {
+      LayoutMode: Top;
+      FlexWeight: 1;
+      Padding: (Top: 10, Bottom: 10, Left: 10, Right: 10);
+      Background: #19252F;
+
+      Label {
+        Text: "Dialog Content";
+        Style: (
+          FontSize: 18,
+          RenderBold: true,
+          TextColor: #bfcdd5,
+          RenderUppercase: true
+        );
+        Anchor: (Height: 30);
+        Padding: (Bottom: 10);
+      }
+
+      MultilineTextField #DialogContent {
+        Anchor: (Height: 120);
+        Style: (
+          TextColor: #ffffff(1),
+          FontSize: 12
+        );
+        PlaceholderStyle: (
+          TextColor: #888888(1),
+          FontSize: 12
+        );
+        Background: #2a2a2a(1);
+        Padding: (Horizontal: 10, Top: 8, Bottom: 10);
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        AutoGrow: false;
+      }
+
+      // Scrollable Button Configuration Area
+      Group {
+        LayoutMode: TopScrolling;
+        FlexWeight: 1;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Padding: (Top: 10);
+
+      // Next Button Text and Command
+      Group {
+        LayoutMode: Top;
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Bottom: 5);
+
+          Label {
+            Text: "Next Button Text:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@TextField #NextButtonText {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+          }
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Bottom: 5, Top: 5);
+
+          Label {
+            Text: "Previous Button Text:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@TextField #PreviousButtonText {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+          }
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+
+          Label {
+            Text: "Next Button Command:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@TextField #NextButtonCommand {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+          }
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Top: 5);
+
+          Label {
+            Text: "Close Button Text:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@TextField #CloseButtonText {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+          }
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Top: 5, Bottom: 0);
+
+          Label {
+            Text: "Close Button Command:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@TextField #CloseButtonCommand {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+          }
+        }
+
+        // Custom Button 1
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Top: 10);
+
+          Label {
+            Text: "Custom Button 1 Text:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@TextField #CustomButton1Text {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+          }
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Top: 5);
+
+          Label {
+            Text: "Custom Button 1 Command:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@TextField #CustomButton1Command {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+          }
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Top: 5);
+
+          Label {
+            Text: "Enable Custom Button 1:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@CheckBox #EnableCustomButton1 {
+            Anchor: (Left: 10, Width: 22, Height: 22);
+            Background: (TexturePath: "Common/CheckBoxFrame.png", Border: 7);
+          }
+        }
+
+        // Custom Button 2
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Top: 10);
+
+          Label {
+            Text: "Custom Button 2 Text:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@TextField #CustomButton2Text {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+          }
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Top: 5);
+
+          Label {
+            Text: "Custom Button 2 Command:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@TextField #CustomButton2Command {
+            FlexWeight: 1;
+            Anchor: (Left: 10);
+          }
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 38);
+          Padding: (Top: 5, Bottom: 0);
+
+          Label {
+            Text: "Enable Custom Button 2:";
+            Style: (
+              TextColor: #ffffff(1),
+              FontSize: 12,
+              VerticalAlignment: Center
+            );
+            Anchor: (Width: 130);
+          }
+
+          $C.@CheckBox #EnableCustomButton2 {
+            Anchor: (Left: 10, Width: 22, Height: 22);
+            Background: (TexturePath: "Common/CheckBoxFrame.png", Border: 7);
+          }
+        }
+      }
+      }
+    }
+    }
+  }
+}
+
+$C.@BackButton {}

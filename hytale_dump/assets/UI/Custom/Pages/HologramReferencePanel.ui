@@ -1,0 +1,160 @@
+$C = "../Common.ui";
+
+Group #ReferencePanelRoot {
+  Anchor: (Full: 0);
+  LayoutMode: Top;
+  Background: (TexturePath: "../Common/ContainerFullPatch.png", Border: 16);
+  Padding: (Full: 14);
+
+  Label #ReferenceHeader {
+    Anchor: (Height: 22, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, RenderUppercase: true, TextColor: #d2deff, HorizontalAlignment: Center);
+    Text: "LINE TYPE REFERENCE";
+  }
+
+  Label #SyntaxHeader {
+    Anchor: (Height: 14, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #7be37c);
+    Text: "Syntax Cheatsheet:";
+  }
+
+  Group #SyntaxContainer {
+    Anchor: (Height: 184, Bottom: 6);
+    LayoutMode: TopScrolling;
+    ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Background: (Color: #0a0f17);
+    Padding: (Horizontal: 6, Vertical: 4);
+
+    Group #SyntaxList {
+      LayoutMode: Top;
+    }
+  }
+
+  $C.@ContentSeparator { @Anchor = (Bottom: 8); }
+
+  Label #PluginImagesHeader {
+    Anchor: (Height: 14, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #7be37c);
+    Text: "Plugin Images:";
+  }
+
+  Group #PluginImageSearchRow {
+    Anchor: (Height: 36, Bottom: 6);
+    LayoutMode: Left;
+
+    Group #PluginImageDropdownWrap {
+      FlexWeight: 1;
+      LayoutMode: Top;
+
+      $C.@DropdownBox #PluginImageSelect {
+        Anchor: (Horizontal: 0, Height: 36);
+        NoItemsText: "No plugin images";
+        Style: (
+          ...$C.@DefaultDropdownBoxStyle,
+          SearchInputStyle: DropdownBoxSearchInputStyle(
+            Anchor: (Height: 20),
+            Padding: (Left: 28, Right: 24),
+            PlaceholderText: "Search images...",
+            PlaceholderStyle: (TextColor: #3d5a85, RenderUppercase: true, FontSize: 12),
+            Icon: (Texture: "Common/SearchIcon.png", Width: 16, Height: 16, Offset: 9),
+            ClearButtonStyle: $C.@ClearButtonStyle
+          )
+        );
+        ShowSearchInput: true;
+      }
+    }
+
+    Group #PluginImageInsertWrap {
+      Anchor: (Width: 100, Height: 36, Left: 6);
+      LayoutMode: Top;
+      $C.@SmallTertiaryTextButton #PluginImageInsertBtn {
+        @Anchor = (Horizontal: 0, Height: 36);
+        @Text = "INSERT";
+      }
+    }
+  }
+
+  $C.@ContentSeparator { @Anchor = (Bottom: 8); }
+
+  Label #AssetPickerHeader {
+    Anchor: (Height: 14, Bottom: 4);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #7be37c);
+    Text: "Browse Game Assets:";
+  }
+
+  Group #AssetPickerControls {
+    Anchor: (Height: 32, Bottom: 6);
+    LayoutMode: Left;
+
+    Group #AssetPickerSearchWrap {
+      FlexWeight: 1;
+      LayoutMode: Top;
+
+      $C.@TextField #AssetPickerSearch {
+        @Anchor = (Horizontal: 0, Height: 32);
+        PlaceholderText: "Search 11000+ assets...";
+      }
+    }
+
+    Label #AssetPickerPageLabel {
+      Anchor: (Width: 80, Height: 32, Left: 6);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 10, TextColor: #9ee8d1, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Text: "Page 1/1";
+    }
+
+    Group #AssetPickerPrevWrap {
+      Anchor: (Width: 60, Height: 32, Left: 4);
+      LayoutMode: Top;
+      $C.@SmallSecondaryTextButton #AssetPickerPrevButton {
+        @Anchor = (Horizontal: 0, Height: 32);
+        @Text = "PREV";
+      }
+    }
+
+    Group #AssetPickerNextWrap {
+      Anchor: (Width: 60, Height: 32, Left: 4);
+      LayoutMode: Top;
+      $C.@SmallSecondaryTextButton #AssetPickerNextButton {
+        @Anchor = (Horizontal: 0, Height: 32);
+        @Text = "NEXT";
+      }
+    }
+  }
+
+  Group #AssetPickerGrid {
+    FlexWeight: 1;
+    LayoutMode: TopScrolling;
+    ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Padding: (Full: 0);
+
+    Group #AssetGridRow0 {
+      Anchor: (Height: 152, Bottom: 4);
+      LayoutMode: Left;
+
+      Group #AssetCell0 { Anchor: (Width: 130, Height: 148, Right: 4); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell0Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell0Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell0Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+      Group #AssetCell1 { Anchor: (Width: 130, Height: 148, Right: 4); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell1Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell1Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell1Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+      Group #AssetCell2 { Anchor: (Width: 130, Height: 148, Right: 4); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell2Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell2Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell2Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+      Group #AssetCell3 { Anchor: (Width: 130, Height: 148); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell3Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell3Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell3Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+    }
+
+    Group #AssetGridRow1 {
+      Anchor: (Height: 152, Bottom: 4);
+      LayoutMode: Left;
+
+      Group #AssetCell4 { Anchor: (Width: 130, Height: 148, Right: 4); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell4Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell4Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell4Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+      Group #AssetCell5 { Anchor: (Width: 130, Height: 148, Right: 4); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell5Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell5Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell5Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+      Group #AssetCell6 { Anchor: (Width: 130, Height: 148, Right: 4); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell6Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell6Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell6Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+      Group #AssetCell7 { Anchor: (Width: 130, Height: 148); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell7Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell7Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell7Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+    }
+
+    Group #AssetGridRow2 {
+      Anchor: (Height: 152);
+      LayoutMode: Left;
+
+      Group #AssetCell8 { Anchor: (Width: 130, Height: 148, Right: 4); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell8Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell8Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell8Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+      Group #AssetCell9 { Anchor: (Width: 130, Height: 148, Right: 4); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell9Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell9Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell9Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+      Group #AssetCell10 { Anchor: (Width: 130, Height: 148, Right: 4); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell10Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell10Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell10Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+      Group #AssetCell11 { Anchor: (Width: 130, Height: 148); LayoutMode: Top; Padding: (Full: 4); Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 8); AssetImage #AssetCell11Preview { Anchor: (Width: 84, Height: 84); FallbackTexturePath: "Common/SearchIcon.png"; } Group { Anchor: (Height: 2); } Label #AssetCell11Text { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 8, TextColor: #d6e2ef, HorizontalAlignment: Center, Wrap: true); Text: "-"; } Group { FlexWeight: 1; } $C.@SmallSecondaryTextButton #AssetCell11Button { @Anchor = (Width: 118, Height: 24); @Text = "INSERT"; } }
+    }
+  }
+}

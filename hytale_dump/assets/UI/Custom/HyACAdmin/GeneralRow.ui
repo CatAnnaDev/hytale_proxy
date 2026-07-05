@@ -1,0 +1,17 @@
+Group {
+    Anchor: (Width: 840, Height: 22);
+    LayoutMode: Left;
+    Padding: (Left: 8, Top: 3);
+
+    Label #GeneralName {
+        Text: "";
+        Anchor: (Width: 360, Height: 16);
+        Style: (FontSize: 12, TextColor: #e4edf8);
+    }
+
+    Label #GeneralValue {
+        Text: "";
+        Anchor: (Width: 240, Height: 16);
+        Style: (FontSize: 12, TextColor: #a9b8cb);
+    }
+}

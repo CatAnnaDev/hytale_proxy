@@ -1,0 +1,11 @@
+$C = "../Common.ui";
+
+Group #MoveBtnRoot {
+  Anchor: (Full: 0);
+  LayoutMode: Top;
+
+  $C.@TextButton #MoveHereButton {
+    @Anchor = (Full: 0);
+    @Text = "MOVE HERE";
+  }
+}
