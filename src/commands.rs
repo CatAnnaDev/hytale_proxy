@@ -41,6 +41,83 @@ pub fn movement_frame(x: f64, y: f64, z: f64) -> Vec<u8> {
     frame
 }
 
+const CLIENT_PLACE_BLOCK_ID: u32 = 117;
+const MOUSE_INTERACTION_ID: u32 = 111;
+
+fn frame(id: u32, payload: &[u8]) -> Vec<u8> {
+    let mut f = Vec::with_capacity(8 + payload.len());
+    f.extend_from_slice(&(payload.len() as u32).to_le_bytes());
+    f.extend_from_slice(&id.to_le_bytes());
+    f.extend_from_slice(payload);
+    f
+}
+
+pub fn place_block_frame(x: i32, y: i32, z: i32, block_id: i32) -> Vec<u8> {
+    let mut p = vec![0u8; 23];
+    p[0] = 0x03;
+    p[1..5].copy_from_slice(&x.to_le_bytes());
+    p[5..9].copy_from_slice(&y.to_le_bytes());
+    p[9..13].copy_from_slice(&z.to_le_bytes());
+    p[16..20].copy_from_slice(&block_id.to_le_bytes());
+    p[20] = 1;
+    p[22] = 1;
+    frame(CLIENT_PLACE_BLOCK_ID, &p)
+}
+
+pub fn mouse_interaction_frame(
+    x: i32,
+    y: i32,
+    z: i32,
+    active_slot: i32,
+    timestamp_ms: i64,
+    pressed: bool,
+) -> Vec<u8> {
+    let mut p = vec![0u8; 52];
+    p[0] = 0x03;
+    p[1..9].copy_from_slice(&timestamp_ms.to_le_bytes());
+    p[9..13].copy_from_slice(&active_slot.to_le_bytes());
+    p[22] = if pressed { 0 } else { 1 };
+    p[23] = 1;
+    p[24] = 0x01;
+    p[25..29].copy_from_slice(&(-1i32).to_le_bytes());
+    p[29..33].copy_from_slice(&x.to_le_bytes());
+    p[33..37].copy_from_slice(&y.to_le_bytes());
+    p[37..41].copy_from_slice(&z.to_le_bytes());
+    p[44..48].copy_from_slice(&(-1i32).to_le_bytes());
+    p[48..52].copy_from_slice(&(-1i32).to_le_bytes());
+    frame(MOUSE_INTERACTION_ID, &p)
+}
+
+pub fn parse_chat(payload: &[u8]) -> Option<String> {
+    if payload.first().copied()? & 0x01 == 0 {
+        return None;
+    }
+    let mut pos = 1usize;
+    let mut len = 0u32;
+    let mut shift = 0;
+    loop {
+        let b = *payload.get(pos)?;
+        pos += 1;
+        len |= ((b & 0x7f) as u32) << shift;
+        if b & 0x80 == 0 {
+            break;
+        }
+        shift += 7;
+        if shift >= 32 {
+            return None;
+        }
+    }
+    let end = pos.checked_add(len as usize)?;
+    let bytes = payload.get(pos..end)?;
+    String::from_utf8(bytes.to_vec()).ok()
+}
+
+pub fn parse_active_slot(payload: &[u8]) -> Option<i32> {
+    payload
+        .get(0..4)
+        .map(|b| i32::from_le_bytes(b.try_into().unwrap()))
+}
+
 pub fn parse_abs_pos(payload: &[u8]) -> Option<[f64; 3]> {
     if payload.len() < MOVEMENT_PAYLOAD_LEN || payload[0] & ABS_POSITION_BIT == 0 {
         return None;

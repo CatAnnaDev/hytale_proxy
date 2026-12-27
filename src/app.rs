@@ -1,5 +1,5 @@
 use std::collections::{BTreeMap, HashSet, VecDeque};
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
 use tokio::sync::mpsc::UnboundedSender;
@@ -126,8 +126,13 @@ pub struct AppState {
     pub auto_cmds: Mutex<Vec<String>>,
     pub auto_on_connect: AtomicBool,
     pub fly_target: Mutex<Option<[f64; 3]>>,
+    pub walk_target: Mutex<Option<[f64; 3]>>,
     pub last_pos: Mutex<Option<[f64; 3]>>,
     pub suppress_client_move: AtomicBool,
+    pub active_slot: AtomicI32,
+    pub place_block_id: AtomicI32,
+    pub build_queue: Mutex<VecDeque<(i32, i32, i32)>>,
+    pub dig_queue: Mutex<VecDeque<(i32, i32, i32)>>,
     pub started_ms: u64,
     pub cap: usize,
 }
@@ -157,8 +162,13 @@ impl AppState {
             auto_cmds: Mutex::new(Vec::new()),
             auto_on_connect: AtomicBool::new(false),
             fly_target: Mutex::new(None),
+            walk_target: Mutex::new(None),
             last_pos: Mutex::new(None),
             suppress_client_move: AtomicBool::new(false),
+            active_slot: AtomicI32::new(0),
+            place_block_id: AtomicI32::new(1),
+            build_queue: Mutex::new(VecDeque::new()),
+            dig_queue: Mutex::new(VecDeque::new()),
             started_ms: now_ms(),
             cap: 6000,
         }
@@ -240,6 +250,143 @@ impl AppState {
 
     pub fn send_position(&self, x: f64, y: f64, z: f64) -> bool {
         self.inject(true, crate::commands::movement_frame(x, y, z))
+    }
+
+    fn enqueue_shape(&self, shape: &str, args: &[&str], dig: bool) -> String {
+        let ints: Option<Vec<i32>> = args.iter().map(|s| s.parse().ok()).collect();
+        let ints = match ints {
+            Some(v) => v,
+            None => return "args invalides (entiers attendus)".to_string(),
+        };
+        match crate::shapes::generate(shape, &ints) {
+            Ok(blocks) => {
+                let n = blocks.len();
+                if dig {
+                    self.dig_queue.lock().unwrap().extend(blocks);
+                } else {
+                    self.build_queue.lock().unwrap().extend(blocks);
+                }
+                self.suppress_client_move.store(true, Ordering::Relaxed);
+                format!(
+                    "{} {}: {} blocs",
+                    if dig { "creuse" } else { "construit" },
+                    shape,
+                    n
+                )
+            }
+            Err(e) => format!("erreur {}: {}", shape, e),
+        }
+    }
+
+    pub fn place_block(&self, x: i32, y: i32, z: i32) -> bool {
+        let id = self.place_block_id.load(Ordering::Relaxed);
+        self.inject(true, crate::commands::place_block_frame(x, y, z, id))
+    }
+
+    pub fn dig_block(&self, x: i32, y: i32, z: i32) -> bool {
+        let slot = self.active_slot.load(Ordering::Relaxed);
+        let ts = now_ms() as i64;
+        let a = self.inject(true, crate::commands::mouse_interaction_frame(x, y, z, slot, ts, true));
+        let b = self.inject(true, crate::commands::mouse_interaction_frame(x, y, z, slot, ts, false));
+        a && b
+    }
+
+    pub fn bot_command(&self, line: &str) -> String {
+        let rest = match line.trim().strip_prefix('!') {
+            Some(r) => r,
+            None => return "pas une commande (prefixe !)".to_string(),
+        };
+        let mut it = rest.split_whitespace();
+        let name = match it.next() {
+            Some(n) => n.to_lowercase(),
+            None => return "commande vide".to_string(),
+        };
+        let args: Vec<&str> = it.collect();
+        let coords = |a: &[&str]| -> Option<(i32, i32, i32)> {
+            if a.len() != 3 {
+                return None;
+            }
+            Some((a[0].parse().ok()?, a[1].parse().ok()?, a[2].parse().ok()?))
+        };
+        match name.as_str() {
+            "pos" => match *self.last_pos.lock().unwrap() {
+                Some(p) => format!("pos {:.1} {:.1} {:.1}", p[0], p[1], p[2]),
+                None => "position inconnue".to_string(),
+            },
+            "block" => match args.first().and_then(|s| s.parse().ok()) {
+                Some(id) => {
+                    self.place_block_id.store(id, Ordering::Relaxed);
+                    format!("place block id = {}", id)
+                }
+                None => "usage: !block <id>".to_string(),
+            },
+            "place" => match coords(&args) {
+                Some((x, y, z)) => {
+                    self.place_block(x, y, z);
+                    format!("place {} {} {}", x, y, z)
+                }
+                None => "usage: !place x y z".to_string(),
+            },
+            "dig" | "break" => match coords(&args) {
+                Some((x, y, z)) => {
+                    self.dig_block(x, y, z);
+                    format!("dig {} {} {}", x, y, z)
+                }
+                None => "usage: !dig x y z".to_string(),
+            },
+            "tp" => match coords(&args) {
+                Some((x, y, z)) => {
+                    self.send_position(x as f64, y as f64, z as f64);
+                    format!("tp {} {} {}", x, y, z)
+                }
+                None => "usage: !tp x y z".to_string(),
+            },
+            "goto" => match coords(&args) {
+                Some((x, y, z)) => {
+                    let start = self
+                        .last_pos
+                        .lock()
+                        .unwrap()
+                        .or(*self.fly_target.lock().unwrap());
+                    *self.fly_target.lock().unwrap() = start;
+                    *self.walk_target.lock().unwrap() = Some([x as f64, y as f64, z as f64]);
+                    self.suppress_client_move.store(true, Ordering::Relaxed);
+                    format!("marche vers {} {} {}", x, y, z)
+                }
+                None => "usage: !goto x y z".to_string(),
+            },
+            "fill" | "box" | "wall" | "floor" | "sphere" | "ball" | "dome" | "cyl" | "cylinder" => {
+                self.enqueue_shape(&name, &args, false)
+            }
+            "clear" => self.enqueue_shape("fill", &args, true),
+            "cancel" => {
+                self.build_queue.lock().unwrap().clear();
+                self.dig_queue.lock().unwrap().clear();
+                *self.walk_target.lock().unwrap() = None;
+                if self.fly_target.lock().unwrap().is_none() {
+                    self.suppress_client_move.store(false, Ordering::Relaxed);
+                }
+                "annulé".to_string()
+            }
+            "stop" | "halt" => {
+                *self.walk_target.lock().unwrap() = None;
+                *self.fly_target.lock().unwrap() = None;
+                self.build_queue.lock().unwrap().clear();
+                self.dig_queue.lock().unwrap().clear();
+                self.suppress_client_move.store(false, Ordering::Relaxed);
+                "stop".to_string()
+            }
+            "say" => {
+                let m = args.join(" ");
+                if m.is_empty() {
+                    "usage: !say <texte>".to_string()
+                } else {
+                    self.send_command(&m);
+                    format!("say {}", m)
+                }
+            }
+            other => format!("commande inconnue: !{}", other),
+        }
     }
 
     pub fn intercept_snapshot(&self) -> Option<HashSet<u32>> {

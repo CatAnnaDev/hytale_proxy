@@ -8,6 +8,7 @@ mod creds;
 mod dump;
 mod endpoints;
 mod gui;
+mod shapes;
 mod packet_decode;
 mod relay;
 mod rules;

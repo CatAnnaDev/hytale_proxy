@@ -57,9 +57,71 @@ pub async fn run(
             if !app.connected.load(Ordering::Relaxed) {
                 break;
             }
+            let walk = *app.walk_target.lock().unwrap();
+            if let Some([tx, ty, tz]) = walk {
+                let cur = app
+                    .fly_target
+                    .lock()
+                    .unwrap()
+                    .or(*app.last_pos.lock().unwrap())
+                    .unwrap_or([tx, ty, tz]);
+                let (dx, dy, dz) = (tx - cur[0], ty - cur[1], tz - cur[2]);
+                let dist = (dx * dx + dy * dy + dz * dz).sqrt();
+                let step = 0.35;
+                let next = if dist <= step {
+                    *app.walk_target.lock().unwrap() = None;
+                    [tx, ty, tz]
+                } else {
+                    [
+                        cur[0] + dx / dist * step,
+                        cur[1] + dy / dist * step,
+                        cur[2] + dz / dist * step,
+                    ]
+                };
+                *app.fly_target.lock().unwrap() = Some(next);
+            }
             let target = *app.fly_target.lock().unwrap();
             if let Some([x, y, z]) = target {
                 app.send_position(x, y, z);
+            }
+        }
+    });
+
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(Duration::from_millis(50)).await;
+            let Some(app) = crate::app::state() else { break };
+            if !app.connected.load(Ordering::Relaxed) {
+                break;
+            }
+            let place = app.build_queue.lock().unwrap().pop_front();
+            let dig = if place.is_none() {
+                app.dig_queue.lock().unwrap().pop_front()
+            } else {
+                None
+            };
+            match (place, dig) {
+                (Some((bx, by, bz)), _) => {
+                    app.inject(
+                        true,
+                        crate::commands::movement_frame(bx as f64 + 0.5, by as f64 + 2.0, bz as f64 + 0.5),
+                    );
+                    app.place_block(bx, by, bz);
+                }
+                (None, Some((bx, by, bz))) => {
+                    app.inject(
+                        true,
+                        crate::commands::movement_frame(bx as f64 + 0.5, by as f64 + 2.0, bz as f64 + 0.5),
+                    );
+                    app.dig_block(bx, by, bz);
+                }
+                (None, None) => {
+                    if app.walk_target.lock().unwrap().is_none()
+                        && app.fly_target.lock().unwrap().is_none()
+                    {
+                        app.suppress_client_move.store(false, Ordering::Relaxed);
+                    }
+                }
             }
         }
     });
@@ -115,6 +177,24 @@ async fn forward_frames(
                 }
                 if app.suppress_client_move.load(Ordering::Relaxed) {
                     continue;
+                }
+            }
+        }
+        if c2s && id == 211 {
+            if let Some(text) = crate::commands::parse_chat(&payload) {
+                if text.trim_start().starts_with('!') {
+                    if let Some(app) = crate::app::state() {
+                        let result = app.bot_command(text.trim());
+                        info!(dir = dir.tag(), "bot command: {} -> {}", text.trim(), result);
+                    }
+                    continue;
+                }
+            }
+        }
+        if !c2s && id == 177 {
+            if let Some(app) = crate::app::state() {
+                if let Some(slot) = crate::commands::parse_active_slot(&payload) {
+                    app.active_slot.store(slot, Ordering::Relaxed);
                 }
             }
         }

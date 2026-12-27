@@ -67,7 +67,7 @@ impl Gui {
         Self {
             state,
             filter: String::new(),
-            hide_ids: "3 4 161 146 227 162".to_string(),
+            hide_ids: "3 4 64 110 131 132 133 134 135 136 146 160 161 162 217 227 230 241".to_string(),
             show_c2s: true,
             show_s2c: true,
             autoscroll: true,
@@ -463,9 +463,11 @@ impl Gui {
             );
             let enter = resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
             if ui.button("✉ Envoyer").clicked() || enter {
-                let ok = state.send_command(&self.cmd_line);
-                self.cmd_result = if ok {
-                    format!("envoyé: {}", self.cmd_line.trim())
+                let line = self.cmd_line.trim().to_string();
+                self.cmd_result = if line.starts_with('!') {
+                    state.bot_command(&line)
+                } else if state.send_command(&line) {
+                    format!("envoyé: {}", line)
                 } else {
                     "aucune session active".to_string()
                 };
